@@ -76,9 +76,9 @@ function render() {
     wasReadCell.appendChild(changeBut);
     let readStatus = "";
     if (myLibrary[i].check == false) {
-      readStatus = "Yes";
+      readStatus = "no";
     } else {
-      readStatus = "No";
+      readStatus = "yes";
     }
     changeBut.innerText = readStatus;
 
