@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <title> </title>
@@ -15,6 +15,7 @@
       href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
     />
     <link rel="stylesheet" type="text/css" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
 
   <body>
@@ -65,10 +66,12 @@
           type="submit"
           value="Submit"
           class="btn btn-primary"
-          onclick="submit();"
+          id="add-book"
         />
       </div>
     </div>
+
+    <p id="message"></p>
 
     <table class="table" id="display">
       <thead class="thead-dark">
@@ -80,17 +83,7 @@
           <th></th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-      </tbody>
+      <tbody id="book-list"></tbody>
     </table>
-
-    <script src="script.js"></script>
   </body>
 </html>
