@@ -31,7 +31,6 @@ function submit() {
   if (
     title.value == "" ||
     author.value == "" ||
-    pages.value == null ||
     pages.value == ""
   ) {
     alert("Please fill all fields!");
