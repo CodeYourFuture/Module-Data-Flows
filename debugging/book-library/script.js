@@ -30,23 +30,6 @@ function showMessage(text) {
   }, 3000);
 }
 
-//check the right input from forms and if its ok -> add the new book (object in array)
-//via Book function and start render function
-function submit() {
-  if (title.value == "" || author.value == "" || pages.value == "") {
-    alert("Please fill all fields!");
-    return false;
-  } else {
-    let book = new Book(title.value, author.value, pages.value, check.checked);
-    myLibrary.push(book);
-    render();
-    title.value = "";
-    author.value = "";
-    pages.value = "";
-    check.checked = false;
-  }
-}
-
 function render() {
   bookListE1.replaceChildren();
 
@@ -81,3 +64,22 @@ function render() {
     deleteCell.appendChild(deleteBtn);
   });
 }
+
+bookFormE1.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const title = titleInput.value.trim();
+  const author = authorInput.value.trim();
+  const pages = Number(pagesInput.value);
+
+  if(title === "" || author === "" || !Number.isInteger(pages) || pages < 1){
+    alert("Please fill all fields with valid values!");
+    return;
+  }
+
+  myLibrary.push(new Book(title, author, pages, readCheckbox.checked));
+  render();
+  bookFormE1.reset();
+});
+
+render();
