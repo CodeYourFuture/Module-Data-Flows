@@ -6,6 +6,13 @@ const bookFormE1 = document.getElementById("book-form");
 const bookListE1 = document.getElementById("book-list");
 const messageE1 = document.getElementById("message");
 
+function Book(title, author, pages, check) {
+  this.title = title;
+  this.author = author;
+  this.pages = pages;
+  this.check = check;
+}
+
 let myLibrary = [];
 
 window.addEventListener("load", function (e) {
@@ -42,13 +49,6 @@ function submit() {
     pages.value = "";
     check.checked = false;
   }
-}
-
-function Book(title, author, pages, check) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.check = check;
 }
 
 function render() {
