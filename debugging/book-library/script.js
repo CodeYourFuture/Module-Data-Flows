@@ -1,3 +1,11 @@
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
+const readCheckbox = document.getElementById("check");
+const bookFormE1 = document.getElementById("book-form");
+const bookListE1 = document.getElementById("book-list");
+const messageE1 = document.getElementById("message");
+
 let myLibrary = [];
 
 window.addEventListener("load", function (e) {
@@ -18,11 +26,6 @@ function populateStorage() {
     render();
   }
 }
-
-const title = document.getElementById("title");
-const author = document.getElementById("author");
-const pages = document.getElementById("pages");
-const check = document.getElementById("check");
 
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
