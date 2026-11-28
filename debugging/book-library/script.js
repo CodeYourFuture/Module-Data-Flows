@@ -18,6 +18,18 @@ const myLibrary = [
   new Book("The Old Man and the Sea", "Ernest Hemingway", "127", true),
 ];
 
+let messageTimeoutId;
+
+function showMessage(text) {
+  messageE1.textContent = text;
+  messageE1.hidden = false;
+
+  clearTimeout(messageTimeoutId);
+  messageTimeoutId = setTimeout(() => {
+    messageE1.hidden = true;
+  }, 3000);
+}
+
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
 function submit() {
