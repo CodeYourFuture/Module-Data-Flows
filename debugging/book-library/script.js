@@ -72,13 +72,14 @@ bookFormE1.addEventListener("submit", (event) => {
   const author = authorInput.value.trim();
   const pages = Number(pagesInput.value);
 
-  if(title === "" || author === "" || !Number.isInteger(pages) || pages < 1){
+  if (title === "" || author === "" || !Number.isInteger(pages) || pages < 1) {
     alert("Please fill all fields with valid values!");
     return;
   }
 
   myLibrary.push(new Book(title, author, pages, readCheckbox.checked));
   render();
+  showMessage(`You've added title: ${title}`);
   bookFormE1.reset();
 });
 
