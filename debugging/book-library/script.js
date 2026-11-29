@@ -14,8 +14,8 @@ function Book(title, author, pages, check) {
 }
 
 const myLibrary = [
-  new Book("Robinson Crusoe", "Daniel Defoe", "252", true),
-  new Book("The Old Man and the Sea", "Ernest Hemingway", "127", true),
+  new Book("Robinson Crusoe", "Daniel Defoe", 252, true),
+  new Book("The Old Man and the Sea", "Ernest Hemingway", 127, true),
 ];
 
 let messageTimeoutId;
