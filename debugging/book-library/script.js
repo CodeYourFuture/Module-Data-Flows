@@ -2,9 +2,9 @@ const titleInput = document.getElementById("title");
 const authorInput = document.getElementById("author");
 const pagesInput = document.getElementById("pages");
 const readCheckbox = document.getElementById("check");
-const bookFormE1 = document.getElementById("book-form");
-const bookListE1 = document.getElementById("book-list");
-const messageE1 = document.getElementById("message");
+const bookFormEl = document.getElementById("book-form");
+const bookListEl = document.getElementById("book-list");
+const messageEl = document.getElementById("message");
 
 function Book(title, author, pages, check) {
   this.title = title;
@@ -21,26 +21,26 @@ const myLibrary = [
 let messageTimeoutId;
 
 function showMessage(text) {
-  messageE1.textContent = text;
-  messageE1.hidden = false;
+  messageEl.textContent = text;
+  messageEl.hidden = false;
 
   clearTimeout(messageTimeoutId);
   messageTimeoutId = setTimeout(() => {
-    messageE1.hidden = true;
+    messageEl.hidden = true;
   }, 3000);
 }
 
 function render() {
-  bookListE1.replaceChildren();
+  bookListEl.replaceChildren();
 
   myLibrary.forEach((book, index) => {
-    const rowE1 = bookListE1.insertRow();
-    rowE1.insertCell().textContent = book.title;
-    rowE1.insertCell().textContent = book.author;
-    rowE1.insertCell().textContent = book.pages;
+    const rowEl = bookListEl.insertRow();
+    rowEl.insertCell().textContent = book.title;
+    rowEl.insertCell().textContent = book.author;
+    rowEl.insertCell().textContent = book.pages;
 
-    const readCell = rowE1.insertCell();
-    const deleteCell = rowE1.insertCell();
+    const readCell = rowEl.insertCell();
+    const deleteCell = rowEl.insertCell();
 
     const readBtn = document.createElement("button");
     readBtn.type = "button";
@@ -65,7 +65,7 @@ function render() {
   });
 }
 
-bookFormE1.addEventListener("submit", (event) => {
+bookFormEl.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const title = titleInput.value.trim();
@@ -80,7 +80,7 @@ bookFormE1.addEventListener("submit", (event) => {
   myLibrary.push(new Book(title, author, pages, readCheckbox.checked));
   render();
   showMessage(`You've added title: ${title}`);
-  bookFormE1.reset();
+  bookFormEl.reset();
 });
 
 render();
