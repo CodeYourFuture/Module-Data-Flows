@@ -23,6 +23,7 @@ const title = document.getElementById("title");
 const author = document.getElementById("author");
 const pages = document.getElementById("pages");
 const check = document.getElementById("check");
+document.getElementById("submit-btn").addEventListener("click", submit);
 
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
@@ -38,7 +39,12 @@ function submit() {
     alert("Please fill all fields!");
     return false;
   } else {
-    let book = new Book(title.value, author.value, Number(pages.value), check.checked);
+    let book = new Book(
+      title.value,
+      author.value,
+      Number(pages.value),
+      check.checked
+    );
     myLibrary.push(book);
     render();
     title.value = "";
@@ -93,10 +99,10 @@ function render() {
     delBut.className = "btn btn-warning";
     delBut.textContent = "Delete";
     delBut.addEventListener("click", function () {
-    const deletedTitle = myLibrary[i].title;
-    myLibrary.splice(i, 1);
-    alert(`You've deleted title: ${deletedTitle}`);
-    render();
-   });
-}
+      const deletedTitle = myLibrary[i].title;
+      myLibrary.splice(i, 1);
+      alert(`You've deleted title: ${deletedTitle}`);
+      render();
+    });
+  }
 }
