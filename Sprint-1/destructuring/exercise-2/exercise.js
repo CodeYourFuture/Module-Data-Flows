@@ -70,3 +70,26 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+function hogwartsOnly(objects) {
+  let hogwartsians = "";
+  for (const { firstName, lastName, house } of objects)
+    if (house === "Gryffindor") {
+      const fullName = `${firstName} ${lastName}`;
+      hogwartsians = hogwartsians.concat("\n", fullName);
+    }
+  return hogwartsians;
+}
+
+function teachersHavePet(objects) {
+  let teachers = "";
+  for (const { firstName, lastName, occupation, pet } of objects)
+    if (pet != null && occupation === "Teacher") {
+      const fullName = `${firstName} ${lastName}`;
+      teachers = teachers.concat("\n", fullName);
+    }
+  return teachers;
+}
+
+console.log(hogwartsOnly(hogwarts));
+console.log(teachersHavePet(hogwarts));
