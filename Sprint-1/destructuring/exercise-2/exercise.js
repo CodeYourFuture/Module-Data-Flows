@@ -73,10 +73,8 @@ let hogwarts = [
 
 function hogwartsOnly(objects) {
   let hogwartsians = "";
-  for (const object of objects)
-    if (object.house === "Gryffindor") {
-      const firstName = object.firstName;
-      const lastName = object.lastName;
+  for (const { firstName, lastName, house } of objects)
+    if (house === "Gryffindor") {
       const fullName = `${firstName} ${lastName}`;
       hogwartsians = hogwartsians.concat("\n", fullName);
     }
@@ -85,10 +83,8 @@ function hogwartsOnly(objects) {
 
 function teachersHavePet(objects) {
   let teachers = "";
-  for (const object of objects)
-    if (object.pet != null && object.occupation === "Teacher") {
-      const firstName = object.firstName;
-      const lastName = object.lastName;
+  for (const { firstName, lastName, occupation, pet } of objects)
+    if (pet != null && occupation === "Teacher") {
       const fullName = `${firstName} ${lastName}`;
       teachers = teachers.concat("\n", fullName);
     }
