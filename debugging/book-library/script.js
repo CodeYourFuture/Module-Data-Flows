@@ -6,7 +6,12 @@ window.addEventListener("load", function (e) {
 
 function populateStorage() {
   if (myLibrary.length == 0) {
-    let book1 = new Book("Robinson Crusoe", "Daniel Defoe", Number("252"), true);
+    let book1 = new Book(
+      "Robinson Crusoe",
+      "Daniel Defoe",
+      Number("252"),
+      true
+    );
     let book2 = new Book(
       "The Old Man and the Sea",
       "Ernest Hemingway",
