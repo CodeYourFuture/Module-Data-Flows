@@ -91,7 +91,7 @@ function teachersHavePet(objects) {
       const lastName = object.lastName;
       const fullName = `${firstName} ${lastName}`;
       teachers = teachers.concat("\n", fullName);
-  }
+    }
   return teachers;
 }
 
