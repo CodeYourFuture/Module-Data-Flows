@@ -70,3 +70,20 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+function houseOfGryffindor(array) {
+  for (const { house, firstName, lastName } of array) {
+    if (house === "Gryffindor") {
+      console.log(`${firstName} ${lastName}`);
+    }
+  }
+}
+function teachersWithPets(array) {
+  for ({ firstName, lastName, occupation, pet } of array) {
+    if (occupation === "Teacher" && pet !== null) {
+      console.log(`${firstName} ${lastName}`);
+    }
+  }
+}
+
+houseOfGryffindor(hogwarts);
+teachersWithPets(hogwarts);
