@@ -78,7 +78,9 @@ function render() {
     //add and wait for action for read/unread button
     let changeBut = document.createElement("button");
     changeBut.className = "btn btn-success";
+    wasReadCell.appendChild(changeBut);
     
+
     changeBut.addEventListener("click", function () {
       myLibrary[i].check = !myLibrary[i].check;
       render();
