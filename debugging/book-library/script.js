@@ -4,6 +4,13 @@ window.addEventListener("load", function (e) {
   populateStorage();
 });
 
+const form = document.getElementById("book-form");
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  submit();
+});
+
 function populateStorage() {
   if (myLibrary.length == 0) {
     let book1 = new Book("Robinson Crusoe", "Daniel Defoe", "252", true);
