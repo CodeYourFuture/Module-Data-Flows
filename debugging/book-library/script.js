@@ -17,27 +17,32 @@ function populateStorage() {
   }
 }
 
-const title = document.getElementById("title");
-const author = document.getElementById("author");
-const pages = document.getElementById("pages");
-const check = document.getElementById("check");
-const lSubmit = document.getElementById("submit");
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
+const readCheck = document.getElementById("check");
+const submitBtn = document.getElementById("submit");
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
-lSubmit.addEventListener("click", submit);
+submitBtn.addEventListener("click", submit);
 
 function submit() {
   if (
-    title.value == "" ||
-    author.value == "" ||
-    pages.value == "" ||
-    check.value == "false"
+    titleInput.value == "" ||
+    authorInput.value == "" ||
+    pagesInput.value == "" ||
+    readCheck.value == "false"
   ) {
     alert("Please fill all fields!");
     return false;
   } else {
-    let book = new Book(title.value, author.value, pages.value, check.checked);
-    console.log(title.value);
+    let book = new Book(
+      titleInput.value,
+      authorInput.value,
+      pagesInput.value,
+      readCheck.checked
+    );
+    console.log(titleInput.value);
     myLibrary.push(book);
     render();
   }
