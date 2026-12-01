@@ -35,6 +35,10 @@ function submit() {
   ) {
     alert("Please fill all fields!");
     return false;
+  }
+  if (pagesInput.value <= 0) {
+    alert("please enter avalid page count!");
+    return false;
   } else {
     let book = new Book(
       titleInput.value,
