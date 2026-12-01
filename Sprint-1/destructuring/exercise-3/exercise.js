@@ -11,7 +11,7 @@ function receipt(orders) {
   let total = 0;
   console.log("QTY".padEnd(7), "ITEM".padEnd(21), "TOTAL");
 
-  for ({ itemName, quantity, unitPricePence } of orders) {
+  for (const { itemName, quantity, unitPricePence } of orders) {
     total += quantity * unitPricePence;
 
     console.log(
