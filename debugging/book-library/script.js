@@ -28,8 +28,8 @@ submitBtn.addEventListener("click", submit);
 
 function submit() {
   if (
-    titleInput.value == "" ||
-    authorInput.value == "" ||
+    titleInput.value.trim() == "" ||
+    authorInput.value.trim() == "" ||
     pagesInput.value == "" ||
     readCheck.value == "false"
   ) {
@@ -61,11 +61,9 @@ function Book(title, author, pages, check) {
 
 function render() {
   let table = document.getElementById("display");
-  let rowsNumber = table.rows.length;
-  //delete old table
-  for (let n = rowsNumber - 1; n > 0; n--) {
-    table.deleteRow(n);
-  }
+  //delete old table leaving header intact.
+  table.tBodies[0].innerHTML = "";
+
   //insert updated row and cells
   let length = myLibrary.length;
   for (let i = 0; i < length; i++) {
@@ -81,7 +79,6 @@ function render() {
 
     //add and wait for action for read/unread button
     let changeBut = document.createElement("button");
-    changeBut.id = i;
     changeBut.className = "btn btn-success";
     wasReadCell.appendChild(changeBut);
     let readStatus = "";
