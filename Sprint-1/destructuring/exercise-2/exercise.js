@@ -72,19 +72,19 @@ let hogwarts = [
 ];
 
 function displayGryffindorMembers(hogwarts) {
-  for (member of hogwarts) {
-    let { firstName, lastName, house } = member;
+  for (const member of hogwarts) {
+    const { firstName, lastName, house } = member;
     if (house === "Gryffindor") {
-      console.log(firstName + " " + lastName);
+      console.log(`${firstName} ${lastName}`);
     }
   }
 }
 
 function displayTeachersWithPets(hogwarts) {
-  for (member of hogwarts) {
-    let { firstName, lastName, pet, occupation } = member;
+  for (const member of hogwarts) {
+    const { firstName, lastName, pet, occupation } = member;
     if (occupation === "Teacher" && pet !== null) {
-      console.log(firstName + " " + lastName);
+      console.log(`${firstName} ${lastName}`);
     }
   }
 }
