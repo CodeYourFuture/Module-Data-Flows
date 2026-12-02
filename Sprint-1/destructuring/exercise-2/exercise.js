@@ -70,3 +70,19 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+const gryffindorHouse = hogwarts
+  .filter(({ house }) => house === "Gryffindor")
+  .map(({ firstName, lastName }) => `${firstName} ${lastName}`);
+
+console.log(
+  `The people living at Gryffindor are ${gryffindorHouse.join(", ")}`
+);
+
+function teachersWithPets(hogwarts) {
+  for (const { firstName, lastName, occupation, pet } of hogwarts) {
+    if (occupation === "Teacher" && pet !== null) {
+      console.log(`${firstName} ${lastName}`);
+    }
+  }
+}
