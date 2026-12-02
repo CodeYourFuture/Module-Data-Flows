@@ -76,3 +76,9 @@ for (const { firstName, lastName, house } of hogwarts) {
     console.log(`${firstName} ${lastName}`);
   }
 }
+console.log();
+for (const { firstName, lastName, occupation, pet } of hogwarts) {
+  if (occupation === "Teacher" && pet !== null) {
+    console.log(`${firstName} ${lastName}`);
+  }
+}
