@@ -54,14 +54,15 @@
             name="pages"
             required
           />
-          <label class="form-check-label">
+          <div class="form-check">
             <input
               type="checkbox"
               class="form-check-input"
               id="check"
               value=""
-            />Read
-          </label>
+            />
+            <label class="form-check-label" for="check"> Read </label>
+          </div>
           <input type="submit" value="Submit" class="btn btn-primary" />
         </form>
       </div>
@@ -73,21 +74,13 @@
             <th>Author</th>
             <th>Number of Pages</th>
             <th>Read</th>
-            <th></th>
+            <th>Actions</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
+        <tbody></tbody>
       </table>
     </main>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>
