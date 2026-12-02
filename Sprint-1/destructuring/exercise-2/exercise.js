@@ -80,4 +80,14 @@ function displayGryffindorMembers(hogwarts) {
   }
 }
 
+function displayTeachersWithPets(hogwarts) {
+  for (member of hogwarts) {
+    let { firstName, lastName, pet, occupation } = member;
+    if (occupation === "Teacher" && pet !== null) {
+      console.log(firstName + " " + lastName);
+    }
+  }
+}
+
 displayGryffindorMembers(hogwarts);
+displayTeachersWithPets(hogwarts);
