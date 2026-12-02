@@ -70,3 +70,14 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+function displayGryffindorMembers(hogwarts) {
+  for (member of hogwarts) {
+    let { firstName, lastName, house } = member;
+    if (house === "Gryffindor") {
+      console.log(firstName + " " + lastName);
+    }
+  }
+}
+
+displayGryffindorMembers(hogwarts);
