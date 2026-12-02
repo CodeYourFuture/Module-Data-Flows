@@ -61,9 +61,11 @@ function Book(title, author, pages, check) {
 
 function render() {
   let table = document.getElementById("display");
-  //delete old table leaving header intact.
-  table.tBodies[0].innerHTML = "";
-
+  let rowsNumber = table.rows.length;
+  //delete old table
+  for (let n = rowsNumber - 1; n > 0; n--) {
+    table.deleteRow(n);
+  }
   //insert updated row and cells
   let length = myLibrary.length;
   for (let i = 0; i < length; i++) {
@@ -78,29 +80,26 @@ function render() {
     pagesCell.innerHTML = myLibrary[i].pages;
 
     //add and wait for action for read/unread button
-    let changeBut = document.createElement("button");
-    changeBut.className = "btn btn-success";
-    wasReadCell.appendChild(changeBut);
-    let readStatus = "";
-    if (myLibrary[i].check == false) {
-      readStatus = "No";
-    } else {
-      readStatus = "Yes";
-    }
-    changeBut.innerText = readStatus;
+    let changeButton = document.createElement("button");
 
-    changeBut.addEventListener("click", function () {
+    changeButton.className = "btn btn-success";
+    wasReadCell.appendChild(changeButton);
+
+    changeButton.innerText = myLibrary[i].check == false ? "NO" : "Yes";
+
+    changeButton.addEventListener("click", function () {
       myLibrary[i].check = !myLibrary[i].check;
       render();
     });
 
     //add delete button to every row and render again
-    let delButton = document.createElement("button");
-    delButton.id = i + 5;
-    deleteCell.appendChild(delButton);
-    delButton.className = "btn btn-warning";
-    delButton.innerHTML = "Delete";
-    delButton.addEventListener("click", function () {
+
+    let deleteButton = document.createElement("button");
+    deleteCell.appendChild(deleteButton);
+
+    deleteButton.className = "btn btn-warning";
+    deleteButton.innerHTML = "Delete";
+    deleteButton.addEventListener("click", function () {
       alert(`You've deleted title: ${myLibrary[i].title}`);
       myLibrary.splice(i, 1);
       render();
