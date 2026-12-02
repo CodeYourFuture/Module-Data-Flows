@@ -77,5 +77,13 @@ function isInGryffindor(hogwarts) {
     }
   }
 }
+function teachersWithPets(hogwarts) {
+  for (let { firstName, lastName, pet, occupation } of hogwarts) {
+    if (occupation === "Teacher" && pet != null) {
+      console.log(`${firstName} ${lastName}`);
+    }
+  }
+}
 
 isInGryffindor(hogwarts);
+teachersWithPets(hogwarts);
