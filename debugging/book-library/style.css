@@ -1,8 +1,8 @@
 .form-group {
   width: 400px;
-  height: 300px;
-  align-self: left;
+  max-width: 100%;
   padding-left: 20px;
+  padding-right: 20px;
 }
 
 .btn {
@@ -10,10 +10,27 @@
 }
 
 .form-check-label {
-  padding-left: 20px;
-  margin: 5px 0px 5px 0px;
+  margin: 5px 0;
 }
 
 button.btn-info {
   margin: 20px;
+}
+
+.btn-info {
+  background-color: #006978;
+  border-color: #006978;
+  color: white;
+}
+
+.btn-success {
+  background-color: #17692b;
+  border-color: #17692b;
+  color: white;
+}
+
+.btn-warning {
+  background-color: #8a5900;
+  border-color: #8a5900;
+  color: white;
 }
