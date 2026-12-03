@@ -70,3 +70,14 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+function inGryffindor(school) {
+  school.forEach(person => {
+    let { firstName, lastName, house, pet, occupation } = person;
+    if (house === "Gryffindor"){
+      console.log(firstName, lastName);
+    }
+  })
+}
+
+inGryffindor(hogwarts);
