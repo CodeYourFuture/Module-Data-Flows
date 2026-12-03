@@ -8,21 +8,26 @@ let order = [
 ];
 
 function displayReceipt(order) {
-
   console.log("QTY  ITEM                TOTAL");
   let total = 0;
 
-  order.forEach(item => {
+  order.forEach((item) => {
     let { itemName, quantity, unitPricePence } = item;
 
     const itemTotal = (unitPricePence * quantity * 0.01).toFixed(2);
 
-    console.log(quantity, "  ", itemName, " ".repeat(18 - itemName.length), itemTotal);
+    console.log(
+      quantity,
+      "  ",
+      itemName,
+      " ".repeat(18 - itemName.length),
+      itemTotal
+    );
 
     total += Number(itemTotal);
   });
 
   console.log("\nTotal: ", total.toFixed(2));
-};
+}
 
 displayReceipt(order);
