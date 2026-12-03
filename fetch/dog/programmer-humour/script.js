@@ -1,8 +1,8 @@
-const url = "https://xkcd.now.sh/?comic=latest";
+const url = "https://dog.ceo/api/breeds/image/random";
 
-async function getLatestComic() {
+async function getRandomDog() {
   const message = document.getElementById("message");
-  const image = document.getElementById("comic");
+  const image = document.getElementById("dog");
 
   try {
     const response = await fetch(url);
@@ -12,13 +12,13 @@ async function getLatestComic() {
     const data = await response.json();
     console.log(data);
 
-    image.src = data.img;
-    image.alt = data.alt || data.title || "xkcd comic";
-    message.textContent = data.title || "";
+    image.src = data.message;
+    image.alt = "A random dog";
+    message.textContent = "Here's a dog";
   } catch (error) {
     console.error("Something went wrong:", error);
     message.textContent = "Sorry, couldn't load the comic. Try again later.";
   }
 }
 
-getLatestComic();
+getRandomDog();
