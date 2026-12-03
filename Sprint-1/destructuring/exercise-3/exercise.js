@@ -20,5 +20,7 @@ function orderTotal(order) {
       `${quantity.toString().padEnd(10)}${itemName.padEnd(20)}${itemTotalPounds.padStart(10)}`
     );
   }
-  console.log(`Total: ${total}`);
+  const fullTotal = (total / 100).toFixed(2);
+  console.log(`\n Total: ${fullTotal}`);
 }
+orderTotal(order);
