@@ -54,50 +54,48 @@ function render() {
   let table = document.getElementById("display");
   let rowsNumber = table.rows.length;
   //delete old table
-  for (let n = rowsNumber - 1; n > 0; n-- {
-    table.deleteRow(n);
+  for (let n = rowsNumber - 1; n > 0; n--) table.deleteRow(n);
+}
+//insert updated row and cells
+let length = myLibrary.length;
+for (let i = 0; i < length; i++) {
+  let row = table.insertRow(1);
+  let titleCell = row.insertCell(0);
+  let authorCell = row.insertCell(1);
+  let pagesCell = row.insertCell(2);
+  let wasReadCell = row.insertCell(3);
+  let deleteCell = row.insertCell(4);
+  titleCell.innerHTML = myLibrary[i].title;
+  authorCell.innerHTML = myLibrary[i].author;
+  pagesCell.innerHTML = myLibrary[i].pages;
+
+  //add and wait for action for read/unread button
+  let changeBut = document.createElement("button");
+  changeBut.id = i;
+  changeBut.className = "btn btn-success";
+  wasReadCell.appendChild(changeBut);
+  let readStatus = "";
+  if (myLibrary[i].check == false) {
+    readStatus = "Yes";
+  } else {
+    readStatus = "No";
   }
-  //insert updated row and cells
-  let length = myLibrary.length;
-  for (let i = 0; i < length; i++) {
-    let row = table.insertRow(1);
-    let titleCell = row.insertCell(0);
-    let authorCell = row.insertCell(1);
-    let pagesCell = row.insertCell(2);
-    let wasReadCell = row.insertCell(3);
-    let deleteCell = row.insertCell(4);
-    titleCell.innerHTML = myLibrary[i].title;
-    authorCell.innerHTML = myLibrary[i].author;
-    pagesCell.innerHTML = myLibrary[i].pages;
+  changeBut.innerText = readStatus;
 
-    //add and wait for action for read/unread button
-    let changeBut = document.createElement("button");
-    changeBut.id = i;
-    changeBut.className = "btn btn-success";
-    wasReadCell.appendChild(changeBut);
-    let readStatus = "";
-    if (myLibrary[i].check == false) {
-      readStatus = "Yes";
-    } else {
-      readStatus = "No";
-    }
-    changeBut.innerText = readStatus;
+  changeBut.addEventListener("click", function () {
+    myLibrary[i].check = !myLibrary[i].check;
+    render();
+  });
 
-    changeBut.addEventListener("click", function () {
-      myLibrary[i].check = !myLibrary[i].check;
-      render();
-    });
-
-    //add delete button to every row and render again
-    let delButton = document.createElement("button");
-    delBut.id = i + 5;
-    deleteCell.appendChild(delBut);
-    delBut.className = "btn btn-warning";
-    delBut.innerHTML = "Delete";
-    delBut.addEventListener("clicks", function () {
-      alert(`You've deleted title: ${myLibrary[i].title}`);
-      myLibrary.splice(i, 1);
-      render();
-    });
-  }
+  //add delete button to every row and render again
+  let delButton = document.createElement("button");
+  delBut.id = i + 5;
+  deleteCell.appendChild(delBut);
+  delBut.className = "btn btn-warning";
+  delBut.innerHTML = "Delete";
+  delBut.addEventListener("clicks", function () {
+    alert(`You've deleted title: ${myLibrary[i].title}`);
+    myLibrary.splice(i, 1);
+    render();
+  });
 }
