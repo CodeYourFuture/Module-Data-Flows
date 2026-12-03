@@ -1,9 +1,9 @@
-const url = "https://api.emojisworld.fr/v1/random";
+const url = "http://localhost:3000/api/horses/random";
 
 const message = document.getElementById("message");
-const emojiBox = document.getElementById("emoji");
+const imageEl = document.getElementById("horse-image");
 const nameBox = document.getElementById("name");
-const keyWordsBox = document.getElementById("keywords");
+const detailsBox = document.getElementById("details");
 const button = document.getElementById("new-btn");
 
 async function getRandomEmoji() {
@@ -33,10 +33,7 @@ async function getRandomEmoji() {
 
     const keywords = Array.isArray(data.keywords)
       ? data.keywords
-      : [
-          data.category?.name,
-          data.sub_category?.name,
-        ].filter(Boolean);
+      : [data.category?.name, data.sub_category?.name].filter(Boolean);
 
     keyWordsBox.textContent = keywords.length
       ? "keywords: " + keywords.join(", ")
