@@ -81,3 +81,14 @@ function inGryffindor(school) {
 }
 
 inGryffindor(hogwarts);
+
+function petOwnerTeachers(school) {
+  school.forEach(person => {
+    let { firstName, lastName, house, pet, occupation } = person;
+    if (occupation === "Teacher" && pet !== null){
+      console.log(firstName, lastName);
+    }
+  })
+}
+
+petOwnerTeachers(hogwarts);
