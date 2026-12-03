@@ -73,6 +73,7 @@ let hogwarts = [
 
 // Gryffindors
 function gryffindors(hogwarts) {
+  console.log("Gryffindor members:");
   for (const person of hogwarts) {
     const { firstName, lastName, house } = person;
     if (house === "Gryffindor") {
@@ -82,6 +83,16 @@ function gryffindors(hogwarts) {
 }
 
 // Teachers With Pets
-
+function teachersWithPets(hogwarts) {
+  console.log("Teachers with Pets:");
+  for (const person of hogwarts) {
+    const { firstName, lastName, pet, occupation } = person;
+    if (!(pet === null) && occupation === "Teacher") {
+      console.log(`${firstName} ${lastName}`);
+    }
+  }
+}
 // calling functions
 gryffindors(hogwarts);
+
+teachersWithPets(hogwarts);
