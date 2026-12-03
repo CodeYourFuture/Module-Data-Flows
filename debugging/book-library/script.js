@@ -4,11 +4,11 @@ window.addEventListener("load", populateStorage);
 
 function populateStorage() {
   if (myLibrary.length == 0) {
-    const book1 = new Book("Robison Crusoe", "Daniel Defoe", "252", true);
+    const book1 = new Book("Robison Crusoe", "Daniel Defoe", 252, true);
     const book2 = new Book(
       "The Old Man and the Sea",
       "Ernest Hemingway",
-      "127",
+      127,
       true
     );
     myLibrary.push(book1);
@@ -38,7 +38,7 @@ function submit() {
     let book = new Book(
       titleInput.value.trim(),
       authorInput.value.trim(),
-      pagesInput.value.trim(),
+      Number(pagesInput.value.trim()),
       readCheck.checked
     );
 
@@ -59,7 +59,7 @@ function render() {
   if (tbody) {
     tbody.innerHTML = "";
   }
-  console.log(document.querySelector("thead"));
+
   //insert updated row and cells
   const length = myLibrary.length;
   for (let i = 0; i < length; i++) {
@@ -72,7 +72,7 @@ function render() {
     titleCell.textContent = myLibrary[i].title;
     authorCell.textContent = myLibrary[i].author;
     pagesCell.textContent = myLibrary[i].pages;
-
+    console.log(typeof myLibrary[i].pages);
     //add and wait for action for read/unread button
     const changeButton = document.createElement("button");
 
