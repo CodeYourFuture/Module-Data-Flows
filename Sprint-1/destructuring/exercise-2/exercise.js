@@ -72,23 +72,23 @@ let hogwarts = [
 ];
 
 function inGryffindor(school) {
-  school.forEach(person => {
+  school.forEach((person) => {
     let { firstName, lastName, house, pet, occupation } = person;
-    if (house === "Gryffindor"){
+    if (house === "Gryffindor") {
       console.log(firstName, lastName);
     }
-  })
+  });
 }
 
 inGryffindor(hogwarts);
 
 function petOwnerTeachers(school) {
-  school.forEach(person => {
+  school.forEach((person) => {
     let { firstName, lastName, house, pet, occupation } = person;
-    if (occupation === "Teacher" && pet !== null){
+    if (occupation === "Teacher" && pet !== null) {
       console.log(firstName, lastName);
     }
-  })
+  });
 }
 
 petOwnerTeachers(hogwarts);
