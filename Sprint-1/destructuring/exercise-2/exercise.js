@@ -70,3 +70,13 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+
+// Gryffindors
+function gryffindors(hogwarts) {
+    for (const person of hogwarts) {
+    const { firstName, lastName, house } = person;
+    if house === Gryffindor {}
+  }
+}
+
+// Teachers With Pets
