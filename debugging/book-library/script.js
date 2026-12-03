@@ -30,20 +30,25 @@ function submit() {
   if (
     titleInput.value.trim() == "" ||
     authorInput.value.trim() == "" ||
-    pagesInput.value == "" ||
-    readCheck.value == "false"
+    pagesInput.value.trim() == ""
+    //readCheck.value === "false"
   ) {
     alert("Please fill all fields!");
     return false;
   }
-  if (pagesInput.value <= 0) {
+  if (
+    pagesInput.value.trim() <= 0 ||
+    pagesInput.value.trim().includes("e") ||
+    pagesInput.value.trim().includes("E") ||
+    pagesInput.value.trim().includes(".")
+  ) {
     alert("please enter avalid page count!");
     return false;
   } else {
     let book = new Book(
-      titleInput.value,
-      authorInput.value,
-      pagesInput.value,
+      titleInput.value.trim(),
+      authorInput.value.trim(),
+      pagesInput.value.trim(),
       readCheck.checked
     );
     console.log(titleInput.value);
@@ -61,20 +66,23 @@ function Book(title, author, pages, check) {
 
 function render() {
   const table = document.getElementById("display");
-  //delete old table
-  table.innerHTML = "";
+  const tbody = table.querySelector("tbody");
+  if (tbody) {
+    tbody.innerHTML = "";
+  }
+  console.log(document.querySelector("thead"));
   //insert updated row and cells
   const length = myLibrary.length;
   for (let i = 0; i < length; i++) {
-    const row = table.insertRow();
+    const row = tbody.insertRow(-1);
     const titleCell = row.insertCell(0);
     const authorCell = row.insertCell(1);
     const pagesCell = row.insertCell(2);
     const wasReadCell = row.insertCell(3);
     const deleteCell = row.insertCell(4);
-    titleCell.innerHTML = myLibrary[i].title;
-    authorCell.innerHTML = myLibrary[i].author;
-    pagesCell.innerHTML = myLibrary[i].pages;
+    titleCell.textContent = myLibrary[i].title;
+    authorCell.textContent = myLibrary[i].author;
+    pagesCell.textContent = myLibrary[i].pages;
 
     //add and wait for action for read/unread button
     const changeButton = document.createElement("button");
