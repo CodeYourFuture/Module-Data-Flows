@@ -21,11 +21,18 @@
     </header>
 
     <main>
-      <button data-toggle="collapse" data-target="#demo" class="btn btn-info">
+      <button
+        data-toggle="collapse"
+        data-target="#book-form-panel"
+        class="btn btn-info"
+        type="button"
+        aria-controls="book-form-panel"
+        aria-expanded="false"
+      >
         Add new book
       </button>
 
-      <div id="demo" class="collapse">
+      <div id="book-form-panel" class="collapse">
         <div class="form-group">
           <label for="title">Title:</label>
           <input
