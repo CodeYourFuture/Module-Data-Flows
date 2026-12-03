@@ -31,18 +31,8 @@ function submit() {
     titleInput.value.trim() == "" ||
     authorInput.value.trim() == "" ||
     pagesInput.value.trim() == ""
-    //readCheck.value === "false"
   ) {
     alert("Please fill all fields!");
-    return false;
-  }
-  if (
-    pagesInput.value.trim() <= 0 ||
-    pagesInput.value.trim().includes("e") ||
-    pagesInput.value.trim().includes("E") ||
-    pagesInput.value.trim().includes(".")
-  ) {
-    alert("please enter avalid page count!");
     return false;
   } else {
     let book = new Book(
@@ -51,12 +41,11 @@ function submit() {
       pagesInput.value.trim(),
       readCheck.checked
     );
-    console.log(titleInput.value);
+
     myLibrary.push(book);
     render();
   }
 }
-
 function Book(title, author, pages, check) {
   this.title = title;
   this.author = author;
