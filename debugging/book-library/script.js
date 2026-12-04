@@ -1,108 +1,93 @@
-let myLibrary = [];
+const myLibrary = [];
 
-window.addEventListener("load", function (e) {
-  populateStorage();
-});
+const bookFormEl = document.getElementById("book-form");
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
+const readCheckbox = document.getElementById("read");
+const bookListEl = document.getElementById("book-list");
+const messageEl = document.getElementById("message");
 
-function populateStorage() {
-  if (myLibrary.length == 0) {
-    let book1 = new Book("Robinson Crusoe", "Daniel Defoe", 252, true);
-    let book2 = new Book(
-      "The Old Man and the Sea",
-      "Ernest Hemingway",
-      127,
-      true
-    );
-    myLibrary.push(book1);
-    myLibrary.push(book2);
-    render();
-  }
-}
+let messageTimeoutId;
 
-const title = document.getElementById("title");
-const author = document.getElementById("author");
-const pages = document.getElementById("pages");
-const check = document.getElementById("check");
-document.getElementById("submit-btn").addEventListener("click", submit);
-
-//check the right input from forms and if its ok -> add the new book (object in array)
-//via Book function and start render function
-function submit() {
-  if (
-    title.value == null ||
-    title.value == "" ||
-    author.value == null ||
-    author.value == "" ||
-    pages.value == null ||
-    pages.value < 1
-  ) {
-    alert("Please fill all fields!");
-    return false;
-  } else {
-    let book = new Book(
-      title.value,
-      author.value,
-      Number(pages.value),
-      check.checked
-    );
-    myLibrary.push(book);
-    render();
-    title.value = "";
-    author.value = "";
-    pages.value = "";
-    check.checked = false;
-  }
-}
-
-function Book(title, author, pages, check) {
+function Book(title, author, pages, isRead) {
   this.title = title;
   this.author = author;
-  this.pages = pages;
-  this.check = check;
+  this.pages = pages; // always a number
+  this.isRead = isRead;
+}
+
+// Non-blocking message (replaces window.alert). Shown only after the action is done.
+function showMessage(text, type = "success") {
+  clearTimeout(messageTimeoutId);
+  const alertEl = document.createElement("div");
+  alertEl.className = `alert alert-${type}`;
+  alertEl.textContent = text;
+  messageEl.replaceChildren(alertEl);
+  messageTimeoutId = setTimeout(() => messageEl.replaceChildren(), 4000);
+}
+
+// The browser already enforces `required`, `min` and `pattern` on submit.
+// This still preprocesses the values: trim, convert to a number, and re-check.
+function handleSubmit(event) {
+  event.preventDefault();
+
+  const title = titleInput.value.trim();
+  const author = authorInput.value.trim();
+  const pages = Number(pagesInput.value);
+
+  if (!title || !author || !Number.isInteger(pages) || pages < 1) {
+    showMessage(
+      "Please enter a title, an author and a whole number of pages.",
+      "danger"
+    );
+    return;
+  }
+
+  myLibrary.push(new Book(title, author, pages, readCheckbox.checked));
+  render();
+  bookFormEl.reset();
+  showMessage(`Added "${title}".`);
 }
 
 function render() {
-  let table = document.getElementById("display");
-  let rowsNumber = table.rows.length;
-  //delete old table
-  for (let n = rowsNumber - 1; n > 0; n--) {
-    table.deleteRow(n);
-  }
-  //insert updated row and cells
-  let length = myLibrary.length;
-  for (let i = 0; i < length; i++) {
-    let row = table.insertRow(1);
-    let titleCell = row.insertCell(0);
-    let authorCell = row.insertCell(1);
-    let pagesCell = row.insertCell(2);
-    let wasReadCell = row.insertCell(3);
-    let deleteCell = row.insertCell(4);
-    titleCell.textContent = myLibrary[i].title;
-    authorCell.textContent = myLibrary[i].author;
-    pagesCell.textContent = myLibrary[i].pages;
+  // Clear all rows in one operation
+  bookListEl.replaceChildren();
 
-    //add and wait for action for read/unread button
-    let changeBut = document.createElement("button");
-    changeBut.className = "btn btn-success";
-    wasReadCell.appendChild(changeBut);
+  myLibrary.forEach((book, index) => {
+    const rowEl = bookListEl.insertRow();
+    rowEl.insertCell().textContent = book.title;
+    rowEl.insertCell().textContent = book.author;
+    rowEl.insertCell().textContent = book.pages;
 
-    changeBut.textContent = myLibrary[i].check ? "Yes" : "No";
-
-    changeBut.addEventListener("click", function () {
-      myLibrary[i].check = !myLibrary[i].check;
+    const toggleReadBtn = document.createElement("button");
+    toggleReadBtn.type = "button";
+    toggleReadBtn.className = "btn btn-success";
+    toggleReadBtn.textContent = book.isRead ? "Yes" : "No";
+    toggleReadBtn.addEventListener("click", () => {
+      book.isRead = !book.isRead;
       render();
     });
+    rowEl.insertCell().appendChild(toggleReadBtn);
 
-    //add delete button to every row and render again
-    let delBut = document.createElement("button");
-    deleteCell.appendChild(delBut);
-    delBut.className = "btn btn-warning";
-    delBut.textContent = "Delete";
-    delBut.addEventListener("click", function () {
-      const deletedTitle = myLibrary[i].title;
-      myLibrary.splice(i, 1);
-      alert(`You've deleted title: ${deletedTitle}`);
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "btn btn-warning";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => {
+      myLibrary.splice(index, 1);
       render();
+      showMessage(`You've deleted title: ${book.title}`);
     });
-  }
+    rowEl.insertCell().appendChild(deleteBtn);
+  });
 }
+
+bookFormEl.addEventListener("submit", handleSubmit);
+
+// Starter books. A module script is deferred, so the DOM is ready here.
+myLibrary.push(new Book("Robinson Crusoe", "Daniel Defoe", 252, true));
+myLibrary.push(
+  new Book("The Old Man and the Sea", "Ernest Hemingway", 127, true)
+);
+render();
