@@ -1,5 +1,3 @@
-const { use } = require("react");
-
 const url = "https://randomuser.me/api/";
 
 const message = document.getElementById("message");
@@ -38,3 +36,5 @@ async function getRandomUser() {
     button.disabled = false;
   }
 }
+button.addEventListener("click", getRandomUser);
+getRandomUser();
