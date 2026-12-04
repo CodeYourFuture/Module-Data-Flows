@@ -18,6 +18,10 @@ async function getRandomQuote() {
 
     const data = await response.json();
     console.log(data);
+
+    quoteBox.textContent = `"${data.quote}"`;
+    authorBox.textContent = `- ${data.author}`;
+    message.textContent = "";
   } catch (error) {
     console.error("Something went wrong:", error);
     message.textContent = "Sorry, couldn't load a quote. Try again later.";
@@ -25,3 +29,6 @@ async function getRandomQuote() {
     button.disabled = false;
   }
 }
+
+button.addEventListener("click", getRandomQuote);
+getRandomQuote();
