@@ -9,9 +9,8 @@
   display: block;
 }
 
-.form-check-label {
-  padding-left: 20px;
-  margin: 5px 0px 5px 0px;
+#check {
+  margin-right: 8px;
 }
 
 button.btn-info {
