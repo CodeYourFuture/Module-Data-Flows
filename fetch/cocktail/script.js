@@ -39,3 +39,6 @@ async function getRandomCocktail() {
     button.disabled = false;
   }
 }
+
+button.addEventListener("click", getRandomCocktail);
+getRandomCocktail();
