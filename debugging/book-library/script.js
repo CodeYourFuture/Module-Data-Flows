@@ -13,7 +13,18 @@ const pagesInput = document.getElementById("pages");
 const readInput = document.getElementById("check");
 const message = document.getElementById("message");
 const bookList = document.getElementById("book-list");
-const addBookButton = document.getElementById("add-book");
+const form = document.getElementById("book-form");
+
+let messageTimeout;
+
+function showMessage(text) {
+  message.textContent = text;
+
+  clearTimeout(messageTimeout);
+  messageTimeout = setTimeout(() => {
+    message.textContent = "";
+  }, 3000);
+}
 
 function addDefaultBooks() {
   if (myLibrary.length === 0) {
@@ -24,7 +35,9 @@ function addDefaultBooks() {
   }
 }
 
-function addBook() {
+function addBook(event) {
+  event.preventDefault();
+
   const title = titleInput.value.trim();
   const author = authorInput.value.trim();
   const pages = Number(pagesInput.value);
@@ -34,17 +47,14 @@ function addBook() {
     return;
   }
   if (!Number.isInteger(pages) || pages <= 0) {
-    alert("Page must be a valid number!");
+    alert("Pages must be a valid number!");
     return;
   }
 
   myLibrary.push(new Book(title, author, pages, readInput.checked));
 
-  message.textContent = `You've added title: ${title}`;
-  titleInput.value = "";
-  authorInput.value = "";
-  pagesInput.value = "";
-  readInput.checked = false;
+  showMessage(`You've added title: ${title}`);
+  form.reset();
 
   render();
 }
@@ -92,14 +102,17 @@ function render() {
 
       myLibrary.splice(i, 1);
       render();
-      message.textContent = `You've deleted title: ${deleteTitle}`;
+      showMessage(`You've deleted title: ${deleteTitle}`);
     });
   }
 }
 
-addDefaultBooks();
-render();
-addBookButton.addEventListener("click", addBook);
+function init() {
+  addDefaultBooks();
+  render();
+  form.addEventListener("submit", addBook);
+}
 
+window.addEventListener("load", init);
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
