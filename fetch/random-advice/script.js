@@ -29,3 +29,6 @@ async function getAdvice() {
     button.disabled = false;
   }
 }
+
+button.addEventListener("click", getAdvice);
+getAdvice();
