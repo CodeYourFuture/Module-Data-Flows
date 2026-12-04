@@ -1,19 +1,21 @@
-.form-group {
-  width: 400px;
-  height: 300px;
-  align-self: left;
-  padding-left: 20px;
-}
-
-.btn {
-  display: block;
-}
-
-.form-check-label {
-  padding-left: 20px;
-  margin: 5px 0px 5px 0px;
+.book-form {
+  max-width: 400px;
+  padding: 0 20px 20px;
 }
 
 button.btn-info {
   margin: 20px;
+}
+
+.book-form .btn-primary {
+  display: block;
+}
+
+.message-area {
+  padding: 0 20px;
+  min-height: 1rem;
+}
+
+.message-area .alert {
+  margin-bottom: 1rem;
 }
