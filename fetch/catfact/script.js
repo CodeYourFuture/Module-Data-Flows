@@ -21,5 +21,10 @@ async function getCatFact() {
   } catch (error) {
     console.error("Something went wrong:", error);
     message.textContent = "Sorry, couldn't load the comic. Try again later.";
+  } finally {
+    button.disabled = false;
   }
 }
+
+button.addEventListener("click", getCatFact);
+getCatFact();
