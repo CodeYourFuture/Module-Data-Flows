@@ -31,7 +31,7 @@ async function getRandomUser() {
     message.textContent = "";
   } catch (error) {
     console.error("Something went wrong:", error);
-    message.textContent = "Sorry, couldn't load the comic. Try again later.";
+    message.textContent = "Sorry, couldn't load a user. Try again later.";
   } finally {
     button.disabled = false;
   }
