@@ -1,0 +1,10 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 40px;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
