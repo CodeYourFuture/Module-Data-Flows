@@ -6,4 +6,18 @@ body {
 
 img {
   max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+}
+
+#instructions {
+  max-width: 500px;
+  margin: 1rem auto;
+  line-height: 1.5;
+}
+
+button {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
 }
