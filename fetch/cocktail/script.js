@@ -6,3 +6,8 @@ const nameBox = document.getElementById("name");
 const categoryBox = document.getElementById("category");
 const instructionBox = document.getElementById("instructions");
 const button = document.getElementById;
+
+async function getRandomCocktail() {
+  message.textContent = "Loading cocktail...";
+  button.disabled = true;
+}
