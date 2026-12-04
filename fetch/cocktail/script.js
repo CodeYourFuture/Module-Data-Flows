@@ -5,7 +5,7 @@ const imageEl = document.getElementById("drink-image");
 const nameBox = document.getElementById("name");
 const categoryBox = document.getElementById("category");
 const instructionBox = document.getElementById("instructions");
-const button = document.getElementById;
+const button = document.getElementById("new-btn");
 
 async function getRandomCocktail() {
   message.textContent = "Loading cocktail...";
