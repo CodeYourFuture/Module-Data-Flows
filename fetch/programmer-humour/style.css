@@ -1,0 +1,10 @@
+body {
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  padding: 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
