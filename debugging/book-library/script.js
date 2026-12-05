@@ -53,8 +53,7 @@ function Book(title, author, pages, check) {
 }
 
 function render() {
-  const table = document.getElementById("display");
-  const tbody = table.querySelector("tbody");
+  const tbody = document.querySelector("#display tbody");
   tbody.replaceChildren();
 
   //insert updated row and cells
