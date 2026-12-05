@@ -95,3 +95,5 @@ function createDeleteBtn(book, cell) {
   });
   cell.appendChild(deleteBtn);
 }
+
+document.getElementById("submit-btn").addEventListener("click", submit);
