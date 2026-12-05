@@ -9,3 +9,8 @@ async function getLatestComic() {
 }
 
 getLatestComic().then((data) => console.log(data));
+
+function renderComic(data) {
+  comicImg.src = data.img;
+  comicImg.alt = data.alt || data.title || "xkcd comic";
+}
