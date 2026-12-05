@@ -4,24 +4,19 @@ const API_URL = "https://xkcd.now.sh/?comic=latest";
 
 async function getLatestComic() {
   const response = await fetch(API_URL);
-  const data = await response.json();
-  return data;
-}
 
-getLatestComic().then((data) => console.log(data));
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
+  }
+
+  return response.json();
+}
 
 function renderComic(data) {
   comicImg.src = data.img;
   comicImg.alt = data.alt || data.title || "xkcd comic";
 }
 
-async function getLatestComic() {
-  const response = await fetch(API_URL);
-  if (!response.ok) {
-    throw new Error(`Request failed with status ${response.status}`);
-  }
-  return response.json();
-}
 
 async function init() {
   statusEl.textContent = "Loading...";
