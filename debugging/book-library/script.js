@@ -39,6 +39,9 @@ function submit() {
   }
   const book = new Book(titleValue, authorValue, pageCount, checkInput.checked);
   myLibrary.push(book);
+
+  titleInput.value = authorInput.value = pagesInput.value = "";
+  checkInput.checked = false;
   render();
 }
 
