@@ -7,3 +7,5 @@ async function getLatestComic() {
   const data = await response.json();
   return data;
 }
+
+getLatestComic().then((data) => console.log(data));
