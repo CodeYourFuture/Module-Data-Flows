@@ -72,5 +72,7 @@ let hogwarts = [
 ];
 for (const person of hogwarts) {
   const { firstName, lastName, house } = person;
-  console.log(`${firstName} ${lastName}`);
+  if (house === "Gryffindor") {
+    console.log(`${firstName} ${lastName}`);
+  }
 }
