@@ -70,14 +70,12 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
-for (const person of hogwarts) {
-  const { firstName, lastName, house } = person;
+for (const { firstName, lastName, house } of hogwarts) {
   if (house === "Gryffindor") {
     console.log(`${firstName} ${lastName}`);
   }
 }
-for (const person of hogwarts) {
-  const { firstName, lastName, pet, occupation } = person;
+for (const { firstName, lastName, pet, occupation } of hogwarts) {
   if (occupation === "Teacher" && pet) {
     console.log(`${firstName} ${lastName}`);
   }
