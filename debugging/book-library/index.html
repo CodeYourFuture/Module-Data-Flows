@@ -23,7 +23,7 @@
     <button data-toggle="collapse" data-target="#demo" class="btn btn-info">
       Add new book
     </button>
-    <form onsubmit="return false;">
+    <form id="form-submit">
       <div id="demo" class="collapse">
         <div class="form-group">
           <label for="title">Title:</label>
@@ -33,7 +33,6 @@
             id="title"
             name="title"
             required
-            minlength="1"
           />
           <label for="author">Author: </label>
           <input
@@ -42,18 +41,15 @@
             id="author"
             name="author"
             required
-            minlength="1"
           />
           <label for="pages">Pages:</label>
           <input
-            type="number"
+            type="text"
             class="form-control"
             id="pages"
             name="pages"
             required
-            min="1"
-            step="1"
-            pattern="[0-9]"
+            pattern="[0-9]+"
           />
           <label class="form-check-label">
             <input
