@@ -6,3 +6,4 @@ let order = [
   { itemName: "Hot Coffee", quantity: 2, unitPricePence: 100 },
   { itemName: "Hash Brown", quantity: 4, unitPricePence: 40 },
 ];
+console.log("QTY".padEnd(8) + "ITEM".padEnd(20) + "TOTAL");
