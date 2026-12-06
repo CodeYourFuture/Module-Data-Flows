@@ -76,3 +76,9 @@ for (const person of hogwarts) {
     console.log(`${firstName} ${lastName}`);
   }
 }
+for (const person of hogwarts) {
+  const { firstName, lastName, pet, occupation } = person;
+  if (occupation === "Teacher" && pet) {
+    console.log(`${firstName} ${lastName}`);
+  }
+}
