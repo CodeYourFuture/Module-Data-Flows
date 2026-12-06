@@ -1,0 +1,78 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4e8cc;
+  background-image: radial-gradient(#22222225 1px, transparent 1px);
+  background-size: 10px 10px;
+  color: #222222;
+}
+
+h2 {
+  line-height: 1.5;
+  text-align: center;
+  margin: 20px auto;
+  padding: 10px;
+  border: 3px solid #222222;
+  border-radius: 12px;
+  width: 80%;
+  background-color: #e9bd43;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 900;
+  box-shadow: 8px 8px 0 #222222;
+  transition: transform 0.3s ease;
+}
+
+h2:hover {
+  transform: scale(1.03);
+}
+
+p {
+  text-align: center;
+  font-size: 1.2em;
+  margin: 5px;
+  line-height: 1.5;
+}
+
+.comic-number {
+  margin-top: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.comic-date {
+  color: #b52b25;
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 25px auto;
+  max-width: 85%;
+  height: auto;
+  background-color: white;
+  border: 5px solid #b52b25;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 8px 8px 0 #222222;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+img:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0 #222222;
+}
+
+.comic-description {
+  font-style: italic;
+  margin: 30px auto;
+  padding: 15px 20px;
+  width: 80%;
+  background-color: #fff8e7;
+  border: 2px solid #222222;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #222222;
+  line-height: 1.6;
+}
