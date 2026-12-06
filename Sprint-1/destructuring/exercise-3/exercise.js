@@ -19,3 +19,5 @@ for (const item of order) {
       (linePence / 100).toFixed(2)
   );
 }
+console.log();
+console.log(`Total: ${(totalPence / 100).toFixed(2)}`);
