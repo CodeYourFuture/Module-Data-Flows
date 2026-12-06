@@ -70,3 +70,7 @@ let hogwarts = [
     occupation: "Teacher",
   },
 ];
+for (const person of hogwarts) {
+  const { firstName, lastName, house } = person;
+  console.log(`${firstName} ${lastName}`);
+}
