@@ -9,3 +9,15 @@ let order = [
 console.log("QTY".padEnd(8) + "ITEM".padEnd(20) + "TOTAL");
 
 let totalPence = 0;
+
+for (const item of order) {
+  const { itemName, quantity, unitPricePence } = item;
+  const linePence = quantity * unitPricePence;
+  totalPence += linePence;
+
+  console.log(
+    String(quantity).padEnd(8) +
+      itemName.padEnd(20) +
+      (linePence / 100).toFixed(2)
+  );
+}
