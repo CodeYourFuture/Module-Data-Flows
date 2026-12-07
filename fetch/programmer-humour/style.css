@@ -1,3 +1,14 @@
 body {
-  color: black;
+  text-align: center;
+  padding: 20px;
+}
+#image {
+  max-width: 100%;
+  height: auto;
+}
+
+#errors {
+  color: red;
+  font-weight: bold;
+  margin-top: 20px;
 }
