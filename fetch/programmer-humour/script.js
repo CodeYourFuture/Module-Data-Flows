@@ -14,7 +14,7 @@ const getComic = async () => {
     image.alt = data.alt;
   } catch (error) {
     const errorSection = document.getElementById("errors");
-    errorSection.textContent = `Error: Could not load comic, please try checking your network`;
+    errorSection.textContent = `Error: ${error.message}. Please try again.`;
     console.log(error);
   }
 };
