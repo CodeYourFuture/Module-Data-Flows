@@ -8,7 +8,6 @@ function Book(title, author, pages, check) {
 }
 
 function setup() {
-  document.getElementById("check").style.display = "block";
   if (myLibrary.length == 0) {
     const book1 = new Book("Robison Crusoe", "Daniel Defoe", 252, true);
     const book2 = new Book(
@@ -20,30 +19,28 @@ function setup() {
     myLibrary.push(book1);
     myLibrary.push(book2);
 
-    const formSubmit = document.getElementById("form-submit");
-    formSubmit.addEventListener("submit", function (event) {
-      event.preventDefault();
-      render();
-    });
     render();
   }
 }
 const formSubmit = document.getElementById("form-submit");
-formSubmit.addEventListener("submit", function (event) {
-  event.preventDefault();
-  submit();
-});
+formSubmit.addEventListener("submit", submit);
+
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
 
-function submit() {
+function submit(event) {
+  event.preventDefault();
   const titleInput = document.getElementById("title").value.trim();
   const authorInput = document.getElementById("author").value.trim();
-  const pagesInput = document.getElementById("pages").value.trim();
+  const pagesInput = Number(document.getElementById("pages").value.trim());
   const readCheck = document.getElementById("check");
 
   if (titleInput == "" || authorInput == "" || pagesInput == "") {
     alert("Please fill all fields!");
+    return false;
+  }
+  if (!Number.isInteger(pagesInput) || pagesInput < 0) {
+    alert("please enter a valid page Count");
     return false;
   } else {
     let book = new Book(titleInput, authorInput, pagesInput, readCheck.checked);
@@ -54,7 +51,7 @@ function submit() {
 }
 
 function render() {
-  const tbody = document.getElementById("display").querySelector("tbody");
+  const tbody = document.querySelector("#display tbody");
   if (tbody) {
     tbody.innerHTML = "";
   }
@@ -76,7 +73,7 @@ function render() {
     changeButton.className = "btn btn-success";
     wasReadCell.appendChild(changeButton);
 
-    changeButton.innerText = myLibrary[i].check == false ? "NO" : "Yes";
+    changeButton.innerText = myLibrary[i].check == false ? "No" : "Yes";
 
     changeButton.addEventListener("click", function () {
       myLibrary[i].check = !myLibrary[i].check;
