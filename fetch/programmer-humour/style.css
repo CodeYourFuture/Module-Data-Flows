@@ -1,14 +1,18 @@
 body {
   font-family: sans-serif;
   text-align: center;
-  margin: 2rem;
+  margin: 2rem
 }
-
-#comic h2 {
-  color: #333;
+  #comic {
+  max-width: 800x;
+  margin: 0 auto;
 }
 
 #comic img {
   max-width: 100%;
   height: auto;
+}
+
+.error {
+  color: red;
 }
