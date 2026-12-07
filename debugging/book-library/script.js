@@ -32,18 +32,23 @@ function submit(event) {
   event.preventDefault();
   const titleInput = document.getElementById("title").value.trim();
   const authorInput = document.getElementById("author").value.trim();
-  const pagesInput = Number(document.getElementById("pages").value.trim());
+  const numberOfPages = Number(document.getElementById("pages").value.trim());
   const readCheck = document.getElementById("check");
 
-  if (titleInput == "" || authorInput == "" || pagesInput == "") {
+  if (titleInput === "" || authorInput === "") {
     alert("Please fill all fields!");
     return false;
   }
-  if (!Number.isInteger(pagesInput) || pagesInput < 0) {
+  if (!Number.isInteger(numberOfPages) || numberOfPages < 0) {
     alert("please enter a valid page Count");
     return false;
   } else {
-    let book = new Book(titleInput, authorInput, pagesInput, readCheck.checked);
+    let book = new Book(
+      titleInput,
+      authorInput,
+      numberOfPages,
+      readCheck.checked
+    );
     myLibrary.push(book);
     render();
     formSubmit.reset();
@@ -73,7 +78,7 @@ function render() {
     changeButton.className = "btn btn-success";
     wasReadCell.appendChild(changeButton);
 
-    changeButton.innerText = myLibrary[i].check == false ? "No" : "Yes";
+    changeButton.textContent = myLibrary[i].check == false ? "No" : "Yes";
 
     changeButton.addEventListener("click", function () {
       myLibrary[i].check = !myLibrary[i].check;
@@ -86,7 +91,7 @@ function render() {
     deleteCell.appendChild(deleteButton);
 
     deleteButton.className = "btn btn-warning";
-    deleteButton.innerHTML = "Delete";
+    deleteButton.textContent = "Delete";
     deleteButton.addEventListener("click", function () {
       const deletRow = myLibrary[i];
       myLibrary.splice(i, 1);
