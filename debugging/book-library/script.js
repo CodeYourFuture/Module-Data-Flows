@@ -1,9 +1,13 @@
 let myLibrary = [];
 
-window.addEventListener("load", function () {
+function init() {
   populateStorage();
   render();
-});
+
+  bookForm.addEventListener("submit", submit);
+}
+
+window.addEventListener("load", init);
 
 function populateStorage() {
   if (myLibrary.length === 0) {
@@ -25,30 +29,31 @@ const check = document.getElementById("check");
 
 const bookForm = document.getElementById("bookForm");
 
-bookForm.addEventListener("submit", function (event) {
+function submit(event) {
   event.preventDefault();
-  submit();
-});
 
-function submit() {
+  const bookTitle = title.value.trim();
+  const bookAuthor = author.value.trim();
+  const bookPages = pages.valueAsNumber;
+
   if (
-    title.value == null ||
-    title.value == "" ||
-    pages.value == null ||
-    pages.value == ""
+    bookTitle === "" ||
+    bookAuthor === "" ||
+    pages.value === "" ||
+    !Number.isInteger(bookPages) ||
+    bookPages < 1 ||
+    bookPages > 40000
   ) {
-    alert("Please fill all fields!");
-    return false;
-  } else {
-    const book = new Book(
-      title.value,
-      author.value,
-      pages.value,
-      check.checked
-    );
-    myLibrary.push(book);
-    render();
+    alert("Please enter valid book details!");
+    return;
   }
+
+  const book = new Book(bookTitle, bookAuthor, bookPages, check.checked);
+
+  myLibrary.push(book);
+
+  render();
+  bookForm.reset();
 }
 
 function Book(title, author, pages, check) {
@@ -71,9 +76,9 @@ function render() {
     const pagesCell = row.insertCell(2);
     const wasReadCell = row.insertCell(3);
     const deleteCell = row.insertCell(4);
-    titleCell.innerHTML = myLibrary[i].title;
-    authorCell.innerHTML = myLibrary[i].author;
-    pagesCell.innerHTML = myLibrary[i].pages;
+    titleCell.textContent = myLibrary[i].title;
+    authorCell.textContent = myLibrary[i].author;
+    pagesCell.textContent = myLibrary[i].pages;
 
     const changeBut = document.createElement("button");
     changeBut.id = i;
@@ -96,7 +101,7 @@ function render() {
     delButton.id = i + 5;
     deleteCell.appendChild(delButton);
     delButton.className = "btn btn-warning";
-    delButton.innerHTML = "Delete";
+    delButton.textContent = "Delete";
     delButton.addEventListener("click", function () {
       alert(`You've deleted title: ${myLibrary[i].title}`);
       myLibrary.splice(i, 1);
