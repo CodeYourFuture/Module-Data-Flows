@@ -9,11 +9,16 @@
   display: block;
 }
 
-.form-check-label {
-  padding-left: 20px;
-  margin: 5px 0px 5px 0px;
-}
-
 button.btn-info {
   margin: 20px;
+}
+
+
+.form-check {
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+.form-check-label {
+  cursor: pointer;
 }
