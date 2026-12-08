@@ -22,3 +22,18 @@ function populateStorage() {
     myLibrary.push(book1, book2);
   }
 }
+
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
+const checkInput = document.getElementById("check");
+const submitBtn = document.getElementById("submit-book-btn");
+const libraryBodyEl = document.getElementById("library-body");
+const feedbackBannerEl = document.getElementById("feedback-banner");
+
+function showFeedback(message, isError = false) {
+  feedbackBannerEl.textContent = message;
+  feedbackBannerEl.className = isError
+    ? "alert alert-danger mt-3"
+    : "alert alert-info mt-3";
+}
