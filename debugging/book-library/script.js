@@ -1,3 +1,19 @@
+function render() {
+  let table = document.getElementById("display");
+
+  myLibrary.forEach(function (book) {
+    let row = table.insertRow();
+    let cellTitle = row.insertCell();
+    cellTitle.innerHTML = book.title;
+    let cellAuthor = row.insertCell();
+    cellAuthor.innerHTML = book.author;
+    let cellPages = row.insertCell();
+    cellPages.innerHTML = book.pages;
+    let cellCheck = row.insertCell();
+    cellCheck.innerHTML = book.check;
+  });
+}
+
 let myLibrary = [];
 
 window.addEventListener("load", function (e) {
@@ -38,7 +54,7 @@ function submit() {
     return false;
   } else {
     let book = new Book(title.value, title.value, pages.value, check.checked);
-    library.push(book);
+    myLibrary.push(book);
     render();
   }
 }
@@ -50,12 +66,6 @@ function Book(title, author, pages, check) {
   this.check = check;
 }
 
-function render() {
-  let table = document.getElementById("display");
-  let rowsNumber = table.rows.length;
-  //delete old table
-  for (let n = rowsNumber - 1; n > 0; n--) table.deleteRow(n);
-}
 //insert updated row and cells
 let length = myLibrary.length;
 for (let i = 0; i < length; i++) {
