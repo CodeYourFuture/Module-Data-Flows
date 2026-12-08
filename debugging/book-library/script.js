@@ -72,3 +72,56 @@ function handleAddBook() {
   render();
   showFeedback(`Added "${cleanTitle}".`);
 }
+
+function render() {
+  libraryBodyEl.replaceChildren();
+
+  for (let i = 0; i < myLibrary.length; i++) {
+    const currentBook = myLibrary[i];
+    const row = document.createElement("tr");
+
+    const titleCell = document.createElement("td");
+    titleCell.textContent = currentBook.title;
+
+    const authorCell = document.createElement("td");
+    authorCell.textContent = currentBook.author;
+
+    const pagesCell = document.createElement("td");
+    pagesCell.textContent = String(currentBook.pages);
+
+    const wasReadCell = document.createElement("td");
+    const changeBtn = document.createElement("button");
+    changeBtn.type = "button";
+    changeBtn.className = "btn btn-success";
+    changeBtn.textContent = currentBook.isRead ? "Yes" : "No";
+    changeBtn.addEventListener("click", () => {
+      currentBook.isRead = !currentBook.isRead;
+      render();
+    });
+    wasReadCell.append(changeBtn);
+
+    const deleteCell = document.createElement("td");
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "btn btn-warning";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => {
+      const [removedBook] = myLibrary.splice(i, 1);
+      render();
+      if (removedBook) {
+        showFeedback(`You've deleted title: ${removedBook.title}`);
+      }
+    });
+    deleteCell.append(deleteBtn);
+
+    row.append(titleCell, authorCell, pagesCell, wasReadCell, deleteCell);
+    libraryBodyEl.append(row);
+  }
+}
+
+submitBtn.addEventListener("click", handleAddBook);
+
+window.addEventListener("load", () => {
+  populateStorage();
+  render();
+});
