@@ -52,8 +52,11 @@ function submit() {
   if (
     title.value == null ||
     title.value == "" ||
+    author.value == "" ||
+    author.value == null ||
     pages.value == null ||
-    pages.value == ""
+    pages.value == "" ||
+    check.checked == null
   ) {
     alert("Please fill all fields!");
     return false;
