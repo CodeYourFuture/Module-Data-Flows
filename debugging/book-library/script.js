@@ -1,6 +1,12 @@
 function render() {
   let table = document.getElementById("display");
 
+  let rowsNumber = table.rows.length;
+  //delete old table
+  for (let n = rowsNumber - 1; n > 0; n--) {
+    table.deleteRow(n);
+  }
+
   myLibrary.forEach(function (book) {
     let row = table.insertRow();
     let cellTitle = row.insertCell();
@@ -53,7 +59,7 @@ function submit() {
     return false;
   } else {
     let book = new Book(title.value, author.value, pages.value, check.checked);
-    myLibrary.push(book);
+    myLibrary.push(book); /// cia galima arba istrinti esancius ir idet naujai; (0, 1, X) --> (x)
     render();
   }
 }
