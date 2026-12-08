@@ -37,3 +37,38 @@ function showFeedback(message, isError = false) {
     ? "alert alert-danger mt-3"
     : "alert alert-info mt-3";
 }
+
+function handleAddBook() {
+  const cleanTitle = titleInput.value.trim();
+  const cleanAuthor = authorInput.value.trim();
+  const rawPages = pagesInput.value.trim();
+  const pageCount = Number(rawPages);
+
+  if (!cleanTitle || !cleanAuthor || !rawPages) {
+    showFeedback("Please fill in title, author, and pages.", true);
+    return;
+  }
+
+  if (
+    !Number.isInteger(pageCount) ||
+    pageCount < MIN_PAGES ||
+    pageCount > MAX_PAGES
+  ) {
+    showFeedback(
+      `Pages must be a whole number between ${MIN_PAGES} and ${MAX_PAGES}.`,
+      true
+    );
+    return;
+  }
+
+  const book = new Book(cleanTitle, cleanAuthor, pageCount, checkInput.checked);
+  myLibrary.push(book);
+
+  titleInput.value = "";
+  authorInput.value = "";
+  pagesInput.value = "";
+  checkInput.checked = false;
+
+  render();
+  showFeedback(`Added "${cleanTitle}".`);
+}
