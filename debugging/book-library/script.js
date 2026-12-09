@@ -38,6 +38,9 @@ function submit() {
   ) {
     alert("Please fill all fields!");
     return false;
+  } else if (pages.value < 0 || pages.value - Math.floor(pages.value) != 0) {
+    alert("Please provide positive and whole page number");
+    return false;
   } else {
     let book = new Book(title.value, author.value, pages.value, check.checked);
     myLibrary.push(book);
