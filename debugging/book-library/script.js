@@ -15,8 +15,25 @@ function render() {
     cellAuthor.innerHTML = book.author;
     let cellPages = row.insertCell();
     cellPages.innerHTML = book.pages;
+
     let cellCheck = row.insertCell();
-    cellCheck.innerHTML = book.check;
+    let readBtn = document.createElement("button");
+    readBtn.className = "btn btn-success";
+    readBtn.textContent = book.check ? "No" : "Yes";
+    readBtn.addEventListener("click", function () {
+      book.check = !book.check;
+      render();
+    });
+    cellCheck.appendChild(readBtn);
+
+    let cellDelete = row.insertCell();
+    let deleteBox = document.createElement("input");
+    deleteBox.type = "checkbox";
+    deleteBox.checked = book.toDelete;
+    deleteBox.addEventListener("change", function () {
+      book.toDelete = deleteBox.checked;
+    });
+    cellDelete.appendChild(deleteBox);
   });
 }
 
@@ -46,6 +63,7 @@ const authorInput = document.getElementById("author");
 const pagesInput = document.getElementById("pages");
 const check = document.getElementById("check");
 const form = document.getElementById("book-form");
+const deleteSelectedBtn = document.getElementById("delete-selected");
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
@@ -77,48 +95,21 @@ function Book(title, author, pages, check) {
   this.author = author;
   this.pages = pages;
   this.check = check;
+  this.toDelete = false;
 }
 
-//insert updated row and cells
-/* let length = myLibrary.length;
-for (let i = 0; i < length; i++) {
-  let row = table.insertRow(1);
-  let titleCell = row.insertCell(0);
-  let authorCell = row.insertCell(1);
-  let pagesCell = row.insertCell(2);
-  let wasReadCell = row.insertCell(3);
-  let deleteCell = row.insertCell(4);
-  titleCell.innerHTML = myLibrary[i].title;
-  authorCell.innerHTML = myLibrary[i].author;
-  pagesCell.innerHTML = myLibrary[i].pages;
+function deleteSelected() {
+  const marked = myLibrary.filter((book) => book.toDelete);
 
-  //add and wait for action for read/unread button
-  let changeBut = document.createElement("button");
-  changeBut.id = i;
-  changeBut.className = "btn btn-success";
-  wasReadCell.appendChild(changeBut);
-  let readStatus = "";
-  if (myLibrary[i].check == false) {
-    readStatus = "Yes";
-  } else {
-    readStatus = "No";
+  if (marked.length === 0) {
+    alert("Tick at least one book to delete.");
+    return;
   }
-  changeBut.innerText = readStatus;
 
-  changeBut.addEventListener("click", function () {
-    myLibrary[i].check = !myLibrary[i].check;
-    render();
-  });
+  if (!confirm(`Delete ${marked.length} book(s)?`)) return;
 
-  //add delete button to every row and render again
-  let delButton = document.createElement("button");
-  delBut.id = i + 5;
-  deleteCell.appendChild(delBut);
-  delBut.className = "btn btn-warning";
-  delBut.innerHTML = "Delete";
-  delBut.addEventListener("clicks", function () {
-    alert(`You've deleted title: ${myLibrary[i].title}`);
-    myLibrary.splice(i, 1);
-    render();
-  });
-} */
+  myLibrary = myLibrary.filter((book) => !book.toDelete);
+  render();
+}
+
+deleteSelectedBtn.addEventListener("click", deleteSelected);
