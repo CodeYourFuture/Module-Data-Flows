@@ -18,15 +18,16 @@ function setup() {
     .then((image) => {
       statusMsgEl.innerText = "";
       console.log(image);
-      render(image.img);
+      render(image);
     })
     .catch(function () {
       statusMsgEl.innerText = "Image couldn't be loaded";
     });
 }
 
-function render(imageSrc) {
-  imgEl.src = imageSrc;
+function render(image) {
+  imgEl.src = image.img;
+  imgEl.alt = image.alt;
 }
 
 window.onload = setup;
