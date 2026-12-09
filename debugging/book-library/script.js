@@ -41,30 +41,35 @@ function populateStorage() {
   }
 }
 
-const title = document.getElementById("title");
-const author = document.getElementById("author");
-const pages = document.getElementById("pages");
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
 const check = document.getElementById("check");
+const form = document.getElementById("book-form");
 
-//check the right input from forms and if its ok -> add the new book (object in array)
-//via Book function and start render function
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  submit();
+});
+
 function submit() {
-  if (
-    title.value == null ||
-    title.value == "" ||
-    author.value == "" ||
-    author.value == null ||
-    pages.value == null ||
-    pages.value == "" ||
-    check.checked == null
-  ) {
+  const title = titleInput.value.trim();
+  const author = authorInput.value.trim();
+  const pages = pagesInput.value;
+  const selectedStatus = document.querySelector(
+    'input[name="readStatus"]:checked'
+  );
+
+  if (!title || !author || !pages || !selectedStatus) {
     alert("Please fill all fields!");
-    return false;
-  } else {
-    let book = new Book(title.value, author.value, pages.value, check.checked);
-    myLibrary.push(book); /// cia galima arba istrinti esancius ir idet naujai; (0, 1, X) --> (x)
-    render();
+    return;
   }
+
+  myLibrary.push(
+    new Book(title, author, pages, selectedStatus.value === "read")
+  );
+  form.reset();
+  render();
 }
 
 function Book(title, author, pages, check) {
@@ -75,7 +80,7 @@ function Book(title, author, pages, check) {
 }
 
 //insert updated row and cells
-let length = myLibrary.length;
+/* let length = myLibrary.length;
 for (let i = 0; i < length; i++) {
   let row = table.insertRow(1);
   let titleCell = row.insertCell(0);
@@ -116,4 +121,4 @@ for (let i = 0; i < length; i++) {
     myLibrary.splice(i, 1);
     render();
   });
-}
+} */

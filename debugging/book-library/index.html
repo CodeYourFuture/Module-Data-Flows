@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <title> </title>
@@ -23,51 +23,60 @@
       <p>Add books to your virtual library</p>
     </div>
 
-    <button data-toggle="collapse" data-target="#demo" class="btn btn-info">
-      Add new book
-    </button>
-
-    <div id="demo" class="collapse">
-      <div class="form-group">
-        <label for="title">Title:</label>
+    <div class="container">
+      <form id="book-form" class="form-inline flex-nowrap">
         <input
-          type="title"
-          class="form-control"
+          type="text"
           id="title"
-          name="title"
-          required
+          class="form-control mr-2 mb-2"
+          placeholder="Title"
         />
-        <label for="author">Author: </label>
         <input
-          type="author"
-          class="form-control"
+          type="text"
           id="author"
-          name="author"
-          required
+          class="form-control mr-2 mb-2"
+          placeholder="Author"
         />
-        <label for="pages">Pages:</label>
         <input
           type="number"
-          class="form-control"
           id="pages"
-          name="pages"
-          required
+          class="form-control mr-2 mb-2"
+          placeholder="Number of pages"
+          min="1"
         />
-        <label class="form-check-label">
+
+        <div class="form-check form-check-inline mb-2">
           <input
-            type="checkbox"
             class="form-check-input"
-            id="check"
-            value=""
-          />Read
-        </label>
-        <input
-          type="submit"
-          value="Submit"
-          class="btn btn-primary"
-          onclick="submit();"
-        />
-      </div>
+            type="radio"
+            name="readStatus"
+            id="read"
+            value="read"
+          />
+          <label class="form-check-label" for="read">Read</label>
+        </div>
+        <div class="form-check form-check-inline mb-2">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="readStatus"
+            id="unread"
+            value="unread"
+          />
+          <label class="form-check-label" for="unread">Unread</label>
+        </div>
+
+        <button type="submit" class="btn btn-success mr-2 mb-2">
+          Add new book
+        </button>
+        <button
+          type="button"
+          id="delete-selected"
+          class="btn btn-outline-danger mb-2"
+        >
+          Delete selected
+        </button>
+      </form>
     </div>
 
     <table class="table" id="display">
