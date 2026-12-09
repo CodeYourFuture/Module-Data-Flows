@@ -1,4 +1,4 @@
-let myLibrary = [];
+const myLibrary = [];
 
 const titleInput = document.getElementById("title");
 const authorInput = document.getElementById("author");
@@ -6,9 +6,12 @@ const pagesInput = document.getElementById("pages");
 const checkInput = document.getElementById("check");
 const bookForm = document.getElementById("bookForm");
 
-window.addEventListener("load", function () {
+window.addEventListener("load", init);
+
+function init() {
   populateStorage();
-});
+  bookForm.addEventListener("submit", submit);
+}
 
 function populateStorage() {
   if (myLibrary.length === 0) {
@@ -26,27 +29,25 @@ function populateStorage() {
   }
 }
 
-bookForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  submit(event);
-});
-
 function submit(event) {
-  if (
-    titleInput.value.trim() === "" ||
-    authorInput.value.trim() === "" ||
-    pagesInput.value === ""
-  ) {
+  event.preventDefault();
+
+  const title = titleInput.value.trim();
+  const author = authorInput.value.trim();
+  const pagesValue = pagesInput.value.trim();
+  const pages = Number(pagesValue);
+
+  if (title === "" || author === "" || pagesValue === "") {
     alert("Please fill all fields!");
     return;
   }
 
-  const book = new Book(
-    titleInput.value.trim(),
-    authorInput.value.trim(),
-    Number(pagesInput.value),
-    checkInput.checked
-  );
+  if (!Number.isInteger(pages) || pages < 1 || pages > 40000) {
+    alert("Please enter a whole number of pages between 1 and 40000!");
+    return;
+  }
+
+  const book = new Book(title, author, pages, checkInput.checked);
 
   myLibrary.push(book);
 
@@ -64,14 +65,13 @@ function Book(title, author, pages, check) {
 
 function render() {
   const table = document.getElementById("display");
+  const tableBody = table.querySelector("tbody");
 
-  // Delete old rows, keeping the table header
-  while (table.rows.length > 1) {
-    table.deleteRow(1);
-  }
+  // Clear existing rows from the table body
+  tableBody.replaceChildren();
 
   for (let i = 0; i < myLibrary.length; i++) {
-    const row = table.insertRow(-1);
+    const row = tableBody.insertRow();
 
     const titleCell = row.insertCell(0);
     const authorCell = row.insertCell(1);
@@ -111,7 +111,9 @@ function render() {
 
       render();
 
-      alert(`You've deleted title: ${deletedTitle}`);
+      setTimeout(function () {
+        alert(`You've deleted title: ${deletedTitle}`);
+      }, 0);
     });
   }
 }
