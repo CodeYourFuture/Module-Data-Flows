@@ -1,4 +1,4 @@
-function render() {
+function renderTable() {
   let table = document.getElementById("display");
 
   let rowsNumber = table.rows.length;
@@ -19,10 +19,10 @@ function render() {
     let cellCheck = row.insertCell();
     let readBtn = document.createElement("button");
     readBtn.className = "btn btn-success";
-    readBtn.textContent = book.check ? "No" : "Yes";
+    readBtn.textContent = book.check ? "Yes" : "No";
     readBtn.addEventListener("click", function () {
       book.check = !book.check;
-      render();
+      renderTable();
     });
     cellCheck.appendChild(readBtn);
 
@@ -41,7 +41,7 @@ let myLibrary = [];
 
 window.addEventListener("load", function (e) {
   populateStorage();
-  render();
+  renderTable();
 });
 
 function populateStorage() {
@@ -67,10 +67,10 @@ const deleteSelectedBtn = document.getElementById("delete-selected");
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
-  submit();
+  addNewBook();
 });
 
-function submit() {
+function addNewBook() {
   const title = titleInput.value.trim();
   const author = authorInput.value.trim();
   const pages = pagesInput.value;
@@ -87,7 +87,7 @@ function submit() {
     new Book(title, author, pages, selectedStatus.value === "read")
   );
   form.reset();
-  render();
+  renderTable();
 }
 
 function Book(title, author, pages, check) {
@@ -109,7 +109,7 @@ function deleteSelected() {
   if (!confirm(`Delete ${marked.length} book(s)?`)) return;
 
   myLibrary = myLibrary.filter((book) => !book.toDelete);
-  render();
+  renderTable();
 }
 
 deleteSelectedBtn.addEventListener("click", deleteSelected);
