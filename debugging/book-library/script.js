@@ -27,7 +27,14 @@ const check = document.getElementById("check");
 
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
-function submit() {
+const bookForm = document.getElementById("bookForm");
+
+bookForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  submit(event);
+});
+
+function submit(event) {
   if (
     title.value == null ||
     title.value == "" ||
@@ -38,10 +45,14 @@ function submit() {
     return false;
   } else {
     let book = new Book(title.value, author.value, pages.value, check.checked);
+
     myLibrary.push(book);
     render();
+
+    event.target.reset();
   }
 }
+window.submit = submit;
 
 function Book(title, author, pages, check) {
   this.title = title;
