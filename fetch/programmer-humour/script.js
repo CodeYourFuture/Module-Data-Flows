@@ -5,7 +5,6 @@ const fetchHumour = async () => {
 
 fetchHumour()
   .then((data) => {
-    //const fetchedData = data;
     renderImage(data);
     console.log(data);
   })
