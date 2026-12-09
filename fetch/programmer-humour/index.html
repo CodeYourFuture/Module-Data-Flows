@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Displays the latest XKCD programmer humour comic."
+    />
+    <title>Programmer Humour — XKCD</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Programmer Humour</h1>
+      <p id="status-message" role="status" aria-live="polite">
+        Loading latest comic...
+      </p>
+      <figure id="comic-container" hidden>
+        <h2 id="comic-title"></h2>
+        <img id="comic-img" src="" alt="" />
+        <figcaption id="comic-alt"></figcaption>
+      </figure>
+    </main>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
