@@ -68,7 +68,7 @@ function render() {
 
   table.replaceChildren();
 
-  let length = myLibrary.length;
+  const length = myLibrary.length;
   for (let i = 0; i < length; i++) {
     const row = table.insertRow();
     const titleCell = row.insertCell(0);
@@ -81,7 +81,6 @@ function render() {
     pagesCell.textContent = myLibrary[i].pages;
 
     const changeBut = document.createElement("button");
-    changeBut.id = i;
     changeBut.className = "btn btn-success";
     wasReadCell.appendChild(changeBut);
     let readStatus = "";
@@ -97,15 +96,17 @@ function render() {
       render();
     });
 
-    let delButton = document.createElement("button");
-    delButton.id = i + 5;
-    deleteCell.appendChild(delButton);
+    const delButton = document.createElement("button");
     delButton.className = "btn btn-warning";
     delButton.textContent = "Delete";
+    deleteCell.appendChild(delButton);
     delButton.addEventListener("click", function () {
-      alert(`You've deleted title: ${myLibrary[i].title}`);
+      const deletedTitle = myLibrary[i].title;
+
       myLibrary.splice(i, 1);
       render();
+
+      alert(`You've deleted title: ${deletedTitle}`);
     });
   }
 }
