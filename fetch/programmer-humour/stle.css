@@ -1,16 +1,62 @@
-```css
+
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
   font-family: Arial, sans-serif;
+  background-color: #e9e6ee;
+  color: #030303;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
   text-align: center;
-  margin: 40px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  color: #2c2d2e;
+  margin-bottom: 10px;
 }
 
 #comic-container {
+  margin-top: 25px;
+}
+
+#comic-container h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+#comic-container img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+#error-message {
+  color: #cc0000;
+  font-weight: bold;
   margin-top: 20px;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    margin: 20px auto;
+    padding: 16px;
+  }
 }
-```

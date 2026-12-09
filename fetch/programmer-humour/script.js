@@ -1,45 +1,63 @@
-```js
-function getLatestComic() {
-  fetch("https://xkcd.now.sh/?comic=latest")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Failed to fetch comic");
-      }
 
-      return response.json();
-    })
-    .then((data) => {
-      // Log the received JSON data
-      console.log(data);
+const API_URL = "https://xkcd.now.sh/?comic=latest";
 
-      // Get the container
-      const comicContainer = document.getElementById("comic-container");
+const comicContainer = document.getElementById("comic-container");
+const errorMessage = document.getElementById("error-message");
 
-      // Create an img element
-      const comicImage = document.createElement("img");
+// Function to fetch and display the latest comic
+async function getLatestComic() {
+  try {
+    const response = await fetch(API_URL);
 
-      // Use the img property from the API
-      comicImage.src = data.img;
+    // Check if the request was successful
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
 
-      // Add alt text
-      comicImage.alt = data.title;
+    // Convert the response into JSON
+    const data = await response.json();
 
-      // Remove loading message
-      comicContainer.innerHTML = "";
+    // Log the received JSON data to the console
+    console.log(data);
 
-      // Add the image to the page
-      comicContainer.appendChild(comicImage);
-    })
-    .catch((error) => {
-      console.error("Error:", error);
+    // Check that the image URL exists
+    if (!data.img) {
+      throw new Error("Comic image not found.");
+    }
 
-      const comicContainer = document.getElementById("comic-container");
+    // Clear the loading message and previous errors
+    comicContainer.innerHTML = "";
+    errorMessage.textContent = "";
 
-      comicContainer.innerHTML = "<p>Sorry, we couldn't load the comic.</p>";
-    });
+    // Create the comic title
+    const title = document.createElement("h2");
+    title.textContent = data.title || "Latest XKCD Comic";
+
+// Create the comic image
+const image = document.createElement("img");
+image.src = data.img;
+image.alt = data.alt || "XKCD comic";
+
+image.onerror = function () {
+  errorMessage.textContent = "Unable to load the comic image.";
+};
+    // Create the comic description
+    const description = document.createElement("p");
+    description.textContent = data.alt || "";
+
+    // Display the title, image and description
+    comicContainer.append(title, image, description);
+
+  } catch (error) {
+    // Log the error to the console
+    console.error("Error fetching comic:", error);
+
+    // Display an error message on the webpage
+    comicContainer.innerHTML = "";
+    errorMessage.textContent =
+      "Sorry, we couldn't load the comic. Please try again later.";
+  }
 }
 
-// Make the API call
+// Call the function
 getLatestComic();
-```;
-//
