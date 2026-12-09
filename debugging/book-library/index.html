@@ -4,9 +4,11 @@
     <title>My Virtual Library</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
     <link
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
@@ -41,7 +43,8 @@
               name="title"
               required
             />
-            <label for="author">Author: </label>
+
+            <label for="author">Author:</label>
             <input
               type="text"
               class="form-control"
@@ -49,6 +52,7 @@
               name="author"
               required
             />
+
             <label for="pages">Pages:</label>
             <input
               type="number"
@@ -60,14 +64,19 @@
               step="1"
               required
             />
-            <label class="form-check-label">
-              <input
-                type="checkbox"
-                class="form-check-input"
-                id="check"
-                value=""
-              />Read
-            </label>
+
+            <div class="form-check">
+              <label class="form-check-label" for="check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="check"
+                  name="read"
+                />
+                Read
+              </label>
+            </div>
+
             <input type="submit" value="Submit" class="btn btn-primary" />
           </form>
         </div>
@@ -83,6 +92,7 @@
             <th></th>
           </tr>
         </thead>
+
         <tbody>
           <tr>
             <td></td>
@@ -94,6 +104,7 @@
         </tbody>
       </table>
     </main>
+
     <script src="script.js" type="module"></script>
   </body>
 </html>
