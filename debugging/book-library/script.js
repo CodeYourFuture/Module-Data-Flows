@@ -16,11 +16,11 @@ window.addEventListener("load", startup);
 
 function populateStorage() {
   if (myLibrary.length == 0) {
-    const book1 = new Book("Robison Crusoe", "Daniel Defoe", "252", true);
+    const book1 = new Book("Robison Crusoe", "Daniel Defoe", 252, true);
     const book2 = new Book(
       "The Old Man and the Sea",
       "Ernest Hemingway",
-      "127",
+      127,
       true
     );
     myLibrary.push(book1);
@@ -63,16 +63,14 @@ function Book(title, author, pages, check) {
 }
 
 function render() {
-  let table = document.getElementById("display");
-  const rowsNumber = table.rows.length;
-  //delete old table
-  for (let n = rowsNumber - 1; n > 0; n--) {
-    table.deleteRow(n);
-  }
+  const table = document.getElementById("display");
+  const tableBody = table.querySelector("tbody");
+  tableBody.innerHTML = "";
+
   //insert updated row and cells
   const length = myLibrary.length;
   for (let i = 0; i < length; i++) {
-    const row = table.insertRow(1);
+    const row = tableBody.insertRow();
     const titleCell = row.insertCell(0);
     const authorCell = row.insertCell(1);
     const pagesCell = row.insertCell(2);
