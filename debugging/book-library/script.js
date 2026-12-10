@@ -79,12 +79,7 @@ function render() {
     const changeButton = document.createElement("button");
     changeButton.className = "btn btn-success";
     wasReadCell.appendChild(changeButton);
-    let readStatus = "";
-    if (myLibrary[i].check === true) {
-      readStatus = "Yes";
-    } else {
-      readStatus = "No";
-    }
+    const readStatus = myLibrary[i].check ? "Yes" : "No";
     changeButton.innerText = readStatus;
 
     changeButton.addEventListener("click", function () {
