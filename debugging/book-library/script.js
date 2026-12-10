@@ -37,7 +37,12 @@ function submit(event) {
     alert("Pages can't be 0!");
     return false;
   } else {
-    let book = new Book(title.value, author.value, pages.value, check.checked);
+    let book = new Book(
+      title.value,
+      author.value,
+      Number(pages.value),
+      check.checked
+    );
     myLibrary.push(book);
     render();
   }
