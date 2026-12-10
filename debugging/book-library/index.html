@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
     <title>Book Library</title>
-    <meta
-      charset="utf-8"
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
@@ -28,7 +25,7 @@
     </button>
 
     <div id="demo" class="collapse">
-      <div class="form-group">
+      <form class="form-group" id="book-form">
         <label for="title">Title:</label>
         <input
           type="text"
@@ -51,6 +48,9 @@
           class="form-control"
           id="pages"
           name="pages"
+          max="40000"
+          min="1"
+          step="1"
           required
         />
         <label class="form-check-label">
@@ -61,13 +61,8 @@
             value=""
           />Read
         </label>
-        <input
-          type="submit"
-          value="Submit"
-          class="btn btn-primary"
-          onclick="submit();"
-        />
-      </div>
+        <input type="submit" value="Submit" class="btn btn-primary" />
+      </form>
     </div>
 
     <table class="table" id="display">
@@ -91,6 +86,6 @@
       </tbody>
     </table>
 
-    <script src="script.js"></script>
+    <script src="script.js" type="module"></script>
   </body>
 </html>
