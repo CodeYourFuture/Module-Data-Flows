@@ -51,6 +51,7 @@ function submit(event) {
     );
     myLibrary.push(book);
     render();
+    bookForm.reset();
   }
 }
 
