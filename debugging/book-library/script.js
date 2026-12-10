@@ -71,9 +71,9 @@ function render() {
     const pagesCell = row.insertCell(2);
     const wasReadCell = row.insertCell(3);
     const deleteCell = row.insertCell(4);
-    titleCell.innerHTML = myLibrary[i].title;
-    authorCell.innerHTML = myLibrary[i].author;
-    pagesCell.innerHTML = myLibrary[i].pages;
+    titleCell.textContent = myLibrary[i].title;
+    authorCell.textContent = myLibrary[i].author;
+    pagesCell.textContent = myLibrary[i].pages;
 
     //add and wait for action for read/unread button
     const changeButton = document.createElement("button");
@@ -91,7 +91,7 @@ function render() {
     const deleteButton = document.createElement("button");
     deleteCell.appendChild(deleteButton);
     deleteButton.className = "btn btn-warning";
-    deleteButton.innerHTML = "Delete";
+    deleteButton.textContent = "Delete";
     deleteButton.addEventListener("click", function () {
       myLibrary.splice(i, 1);
       render();
