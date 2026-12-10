@@ -30,14 +30,7 @@ bookForm.addEventListener("submit", submit);
 //via Book function and start render function
 function submit(event) {
   event.preventDefault();
-  if (
-    title.value == null ||
-    title.value == "" ||
-    author.value == null ||
-    author.value == "" ||
-    pages.value == null ||
-    pages.value == ""
-  ) {
+  if (title.value == "" || author.value == "" || pages.value == "") {
     alert("Please fill all fields!");
     return false;
   } else if (pages.value === "0") {
