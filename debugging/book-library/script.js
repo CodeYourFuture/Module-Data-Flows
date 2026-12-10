@@ -28,7 +28,8 @@ bookForm.addEventListener("submit", submit);
 
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
-function submit() {
+function submit(event) {
+  event.preventDefault();
   if (
     title.value == null ||
     title.value == "" ||
