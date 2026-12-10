@@ -32,10 +32,11 @@ function populateStorage() {
 //via Book function and start render function
 function submit(event) {
   event.preventDefault();
+  const pageCount = Number(pages.value);
   if (title.value == "" || author.value == "" || pages.value == "") {
     alert("Please fill all fields!");
     return false;
-  } else if (pages.value === "0") {
+  } else if (pageCount === 0) {
     alert("Pages can't be 0!");
     return false;
   } else if (!/^[0-9]+$/.test(pages.value)) {
