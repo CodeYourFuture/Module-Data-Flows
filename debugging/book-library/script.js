@@ -36,6 +36,9 @@ function submit(event) {
   } else if (pages.value === "0") {
     alert("Pages can't be 0!");
     return false;
+  } else if (!/^[0-9]+$/.test(pages.value)) {
+    alert("Please enter numbers only!");
+    return false;
   } else {
     const book = new Book(
       title.value,
