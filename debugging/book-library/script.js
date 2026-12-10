@@ -1,9 +1,18 @@
 const myLibrary = [];
 
-window.addEventListener("load", function (e) {
+function startup() {
+  const title = document.getElementById("title");
+  const author = document.getElementById("author");
+  const pages = document.getElementById("pages");
+  const check = document.getElementById("check");
+  const bookForm = document.getElementById("bookForm");
+
+  bookForm.addEventListener("submit", submit);
   populateStorage();
   render();
-});
+}
+
+window.addEventListener("load", startup);
 
 function populateStorage() {
   if (myLibrary.length == 0) {
@@ -18,13 +27,6 @@ function populateStorage() {
     myLibrary.push(book2);
   }
 }
-
-const title = document.getElementById("title");
-const author = document.getElementById("author");
-const pages = document.getElementById("pages");
-const check = document.getElementById("check");
-const bookForm = document.getElementById("bookForm");
-bookForm.addEventListener("submit", submit);
 
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
