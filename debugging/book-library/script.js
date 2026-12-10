@@ -49,8 +49,8 @@ function submit(event) {
 }
 
 function Book(title, author, pages, check) {
-  this.title = title;
-  this.author = author;
+  this.title = title.trim();
+  this.author = author.trim();
   this.pages = pages;
   this.check = check;
 }
