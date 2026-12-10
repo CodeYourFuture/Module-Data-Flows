@@ -1,11 +1,17 @@
 const myLibrary = [];
 
+let title;
+let author;
+let pages;
+let check;
+let bookForm;
+
 function startup() {
-  const title = document.getElementById("title");
-  const author = document.getElementById("author");
-  const pages = document.getElementById("pages");
-  const check = document.getElementById("check");
-  const bookForm = document.getElementById("bookForm");
+  title = document.getElementById("title");
+  author = document.getElementById("author");
+  pages = document.getElementById("pages");
+  check = document.getElementById("check");
+  bookForm = document.getElementById("bookForm");
 
   bookForm.addEventListener("submit", submit);
   populateStorage();
