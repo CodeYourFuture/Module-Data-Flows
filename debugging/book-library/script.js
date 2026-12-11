@@ -32,7 +32,6 @@ form.addEventListener("submit", function (e) {
 
 const TITLE_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}\s'".,:;!?&()\-]*$/u;
 const AUTHOR_PATTERN = /^\p{L}[\p{L}\s.'-]*$/u;
-const PAGES_PATTERN = /^[1-9]\d{0,4}$/;
 
 function addNewBook() {
   const title = titleInput.value.trim();
@@ -54,12 +53,13 @@ function addNewBook() {
     return;
   }
 
-  if (!PAGES_PATTERN.test(pagesText)) {
-    alert("Pages must be a whole number between 1 and 99999.");
+  const pages = Number(pagesText);
+
+  if (!Number.isInteger(pages) || pages < 1 || pages > 9999) {
+    alert("Pages must be a whole number between 1 and 9999");
     return;
   }
 
-  const pages = Number(pagesText);
   const read = checkInput.checked;
 
   myLibrary.push(new Book(title, author, pages, read));
@@ -75,25 +75,20 @@ function Book(title, author, pages, read) {
 }
 
 function renderTable() {
-  let table = document.getElementById("display");
-
-  let rowsNumber = table.rows.length;
-  //delete old table
-  for (let n = rowsNumber - 1; n > 0; n--) {
-    table.deleteRow(n);
-  }
+  const tBody = document.getElementById("book-table-body");
+  tBody.replaceChildren();
 
   myLibrary.forEach(function (book) {
-    let row = table.insertRow();
-    let cellTitle = row.insertCell();
+    const row = tBody.insertRow();
+    const cellTitle = row.insertCell();
     cellTitle.textContent = book.title;
-    let cellAuthor = row.insertCell();
+    const cellAuthor = row.insertCell();
     cellAuthor.textContent = book.author;
-    let cellPages = row.insertCell();
+    const cellPages = row.insertCell();
     cellPages.textContent = book.pages;
 
-    let cellCheck = row.insertCell();
-    let readBtn = document.createElement("button");
+    const cellCheck = row.insertCell();
+    const readBtn = document.createElement("button");
     readBtn.className = "btn btn-success";
     readBtn.textContent = book.check ? "Yes" : "No";
     readBtn.addEventListener("click", function () {
@@ -102,8 +97,8 @@ function renderTable() {
     });
     cellCheck.appendChild(readBtn);
 
-    let cellDelete = row.insertCell();
-    let deleteBtn = document.createElement("button");
+    const cellDelete = row.insertCell();
+    const deleteBtn = document.createElement("button");
     deleteBtn.className = "btn btn-warning";
     deleteBtn.textContent = "Delete";
     deleteBtn.addEventListener("click", function () {
