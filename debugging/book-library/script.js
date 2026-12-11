@@ -103,9 +103,14 @@ function render() {
     deleteCell.appendChild(deleteButton);
     deleteButton.className = "btn btn-warning";
     deleteButton.textContent = "Delete";
+
     deleteButton.addEventListener("click", function () {
+      const deletedTitle = myLibrary[i].title;
       myLibrary.splice(i, 1);
       render();
+
+      document.getElementById("deleteMessage").textContent =
+        `${deletedTitle} has been deleted.`;
     });
   }
 }
