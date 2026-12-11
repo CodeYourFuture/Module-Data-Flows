@@ -28,8 +28,8 @@ const check = document.getElementById("check");
 //via Book function and start render function
 function submit() {
   if (
-    title.value == "" ||
-    author.value == "" ||
+    title.value.trim() == "" ||
+    author.value.trim() == "" ||
     pages.value == "" //adding the author to be checked also
   ) {
     alert("Please fill all fields!");
