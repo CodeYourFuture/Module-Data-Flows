@@ -4,7 +4,6 @@ const authorInput = document.getElementById("author");
 const pagesInput = document.getElementById("pages");
 const readInput = document.getElementById("check");
 const form = document.getElementById("form");
-
 window.addEventListener("load", function () {
   populateStorage();
   render();
