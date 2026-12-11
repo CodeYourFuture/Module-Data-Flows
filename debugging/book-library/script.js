@@ -35,7 +35,12 @@ function submit() {
     alert("Please fill all fields!");
     return false;
   } else {
-    let book = new Book(title.value, author.value, pages.value, check.checked);
+    let book = new Book(
+      title.value.trim(),
+      author.value.trim(),
+      Number(pages.value),
+      check.checked
+    );
     myLibrary.push(book);
     render();
     title.value = "";
