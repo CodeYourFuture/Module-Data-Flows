@@ -38,6 +38,10 @@ function submit() {
     let book = new Book(title.value, author.value, pages.value, check.checked);
     myLibrary.push(book);
     render();
+    title.value = "";
+    author.value = "";
+    pages.value = "";
+    check.checked = false;
   }
 }
 
@@ -78,7 +82,7 @@ function render() {
     if (myLibrary[i].check == false) {
       readStatus = "No";
     } else {
-      readStatus = "yes";
+      readStatus = "Yes";
     }
     changeBut.innerText = readStatus;
 
