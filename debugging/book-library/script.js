@@ -18,17 +18,19 @@ const title = document.getElementById("title");
 const author = document.getElementById("author");
 const pages = document.getElementById("pages");
 const check = document.getElementById("check");
+const bookForm = document.getElementById("book-form");
 
-function submit() {
+bookForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  addBook();
+});
+
+function addBook() {
   const titleValue = title.value.trim();
   const authorValue = author.value.trim();
   const pageCount = Number(pages.value);
 
-  if (
-    titleValue === "" ||
-    authorValue === "" ||
-    pages.value.trim() === ""
-  ) {
+  if (titleValue === "" || authorValue === "" || pages.value.trim() === "") {
     alert("Please fill all fields!");
     return false;
   }
@@ -40,6 +42,7 @@ function submit() {
 
   myLibrary.push(new Book(titleValue, authorValue, pageCount, check.checked));
   render();
+  bookForm.reset();
   return true;
 }
 
@@ -87,12 +90,14 @@ function render() {
     delButton.textContent = "Delete";
     deleteCell.appendChild(delButton);
     delButton.addEventListener("click", function () {
-      alert(`You've deleted title: ${book.title}`);
       const bookIndex = myLibrary.indexOf(book);
-      if (bookIndex !== -1) {
-        myLibrary.splice(bookIndex, 1);
+      if (bookIndex === -1) {
+        return;
       }
+
+      myLibrary.splice(bookIndex, 1);
       render();
+      alert(`You've deleted title: ${book.title}`);
     });
   });
 }
