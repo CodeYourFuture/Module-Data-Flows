@@ -27,7 +27,8 @@ async function getLatestComic() {
     status.textContent = comicData.title || "Here is the latest comic!";
   } catch (error) {
     console.error("Could not load the comic:", error);
-    status.textContent = "Sorry, the comic could not be loaded. Please try again.";
+    status.textContent =
+      "Sorry, the comic could not be loaded. Please try again.";
   }
 }
 
