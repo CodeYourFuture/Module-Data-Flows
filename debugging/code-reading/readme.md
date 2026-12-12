@@ -64,3 +64,4 @@ console.log(y);
 ```
 
 What will be the output of this code. Explain your answer in 50 words or less.
+x is a primitive, so f1 receives a copy. Changing val doesn't affect x, which stays 9. y is an object, so f2 receives a reference to the same object. Changing val.x modifies y itself, so y becomes { x: 10 }.
