@@ -1,12 +1,21 @@
 const myLibrary = [];
 
-window.addEventListener("load", function () {
-  populateStorage();
-  render();
-});
+const titleEl = document.getElementById("title");
+const authorEl = document.getElementById("author");
+const pagesEl = document.getElementById("pages");
+const checkEl = document.getElementById("check");
+const messageBoxEl = document.getElementById("message-box");
+const bookForm = document.getElementById("book-form");
+
+function Book(title, author, pages, check) {
+  this.title = title;
+  this.author = author;
+  this.pages = pages;
+  this.check = check;
+}
 
 function populateStorage() {
-  if (myLibrary.length == 0) {
+  if (myLibrary.length === 0) {
     const book1 = new Book("Robison Crusoe", "Daniel Defoe", 252, true);
     const book2 = new Book(
       "The Old Man and the Sea",
@@ -14,22 +23,11 @@ function populateStorage() {
       127,
       true
     );
-    myLibrary.push(book1);
-    myLibrary.push(book2);
+    myLibrary.push(book1, book2);
   }
 }
 
-const titleEl = document.getElementById("title");
-const authorEl = document.getElementById("author");
-const pagesEl = document.getElementById("pages");
-const checkEl = document.getElementById("check");
-const messageBoxEl = document.getElementById("message-box");
-
-//check the right input from forms and if its ok -> add the new book (object in array)
-//via Book function and start render function
-const bookForm = document.getElementById("book-form");
-
-bookForm.addEventListener("submit", function (event) {
+function handleFormSubmit(event) {
   event.preventDefault();
 
   const cleanTitle = titleEl.value.trim();
@@ -49,23 +47,31 @@ bookForm.addEventListener("submit", function (event) {
   const book = new Book(cleanTitle, cleanAuthor, pageCount, checkEl.checked);
   myLibrary.push(book);
   render();
-});
+}
 
-function Book(title, author, pages, check) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.check = check;
+function toggleReadStatus(index) {
+  myLibrary[index].check = !myLibrary[index].check;
+  render();
+}
+
+function deleteBook(index) {
+  const deletedTitle = myLibrary[index].title;
+  myLibrary.splice(index, 1);
+  render();
+
+  messageBoxEl.textContent = `You've deleted title: ${deletedTitle}`;
+  messageBoxEl.className = "alert alert-warning mt-3";
+  setTimeout(function () {
+    messageBoxEl.textContent = "";
+    messageBoxEl.className = "mt-3";
+  }, 3000);
 }
 
 function render() {
   const tableBody = document.querySelector("#display tbody");
-  //delete old table in one operation
   tableBody.innerHTML = "";
 
-  //insert updated row and cells
-  const length = myLibrary.length;
-  for (let i = 0; i < length; i++) {
+  for (let i = 0; i < myLibrary.length; i++) {
     const row = tableBody.insertRow();
     const titleCell = row.insertCell(0);
     const authorCell = row.insertCell(1);
@@ -77,34 +83,28 @@ function render() {
     authorCell.textContent = myLibrary[i].author;
     pagesCell.textContent = myLibrary[i].pages;
 
-    //add and wait for action for read/unread button
     const changeButton = document.createElement("button");
     changeButton.className = "btn btn-success";
-    wasReadCell.appendChild(changeButton);
     changeButton.textContent = myLibrary[i].check ? "Yes" : "No";
-
     changeButton.addEventListener("click", function () {
-      myLibrary[i].check = !myLibrary[i].check;
-      render();
+      toggleReadStatus(i);
     });
+    wasReadCell.appendChild(changeButton);
 
-    //add delete button to every row and render again
     const delButton = document.createElement("button");
-    deleteCell.appendChild(delButton);
     delButton.className = "btn btn-warning";
     delButton.textContent = "Delete";
-
     delButton.addEventListener("click", function () {
-      const deletedTitle = myLibrary[i].title;
-      myLibrary.splice(i, 1);
-      render();
-
-      messageBoxEl.textContent = `You've deleted title: ${deletedTitle}`;
-      messageBoxEl.className = "alert alert-warning mt-3";
-      setTimeout(function () {
-        messageBoxEl.textContent = "";
-        messageBoxEl.className = "mt-3";
-      }, 3000);
+      deleteBook(i);
     });
+    deleteCell.appendChild(delButton);
   }
 }
+
+function init() {
+  populateStorage();
+  render();
+  bookForm.addEventListener("submit", handleFormSubmit);
+}
+
+window.addEventListener("load", init);
