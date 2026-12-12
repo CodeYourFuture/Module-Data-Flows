@@ -1,9 +1,11 @@
+
 const myLibrary = [];
 const titleInput = document.getElementById("title");
 const authorInput = document.getElementById("author");
 const pagesInput = document.getElementById("pages");
 const readInput = document.getElementById("check");
 const form = document.getElementById("form");
+
 window.addEventListener("load", function () {
   populateStorage();
   render();
@@ -39,17 +41,11 @@ function submit() {
     return;
   }
 
-  // Make sure pages contains digits only
-  if (!/^\d+$/.test(pagesValue)) {
-    alert("Number of pages needs to be a valid integer greater than 0!");
-    return;
-  }
-
   // Convert pages to a number
   const pageNumber = Number(pagesValue);
 
-  // Check that pages is greater than zero
-  if (pageNumber <= 0) {
+  // Check that pages is a valid positive integer
+  if (!Number.isInteger(pageNumber) || pageNumber <= 0) {
     alert("Number of pages needs to be a valid integer greater than 0!");
     return;
   }
@@ -73,20 +69,22 @@ function submit() {
     form.reset();
   }
 }
+
 function Book(title, author, pages, check) {
   this.title = title;
   this.author = author;
   this.pages = pages;
   this.check = check;
 }
+
 function render() {
   const table = document.getElementById("display");
-  const rowsNumber = table.rows.length;
 
   // Remove existing rows except header
   while (table.rows.length > 1) {
     table.deleteRow(-1);
   }
+
   for (let i = 0; i < myLibrary.length; i++) {
     const row = table.insertRow();
 
