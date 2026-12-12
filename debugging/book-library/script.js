@@ -1,9 +1,24 @@
 let myLibrary = [];
 
-window.addEventListener("load", function (e) {
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
+const checkInput = document.getElementById("check");
+const form = document.getElementById("book-form");
+
+const TITLE_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}\s'".,:;!?&()\-]*$/u;
+const AUTHOR_PATTERN = /^\p{L}[\p{L}\s.'-]*$/u;
+
+function init() {
   populateStorage();
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    addNewBook();
+  });
+
   renderTable();
-});
+}
 
 function populateStorage() {
   if (myLibrary.length == 0) {
@@ -18,20 +33,6 @@ function populateStorage() {
     myLibrary.push(book2);
   }
 }
-
-const titleInput = document.getElementById("title");
-const authorInput = document.getElementById("author");
-const pagesInput = document.getElementById("pages");
-const checkInput = document.getElementById("check");
-const form = document.getElementById("book-form");
-
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  addNewBook();
-});
-
-const TITLE_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}\s'".,:;!?&()\-]*$/u;
-const AUTHOR_PATTERN = /^\p{L}[\p{L}\s.'-]*$/u;
 
 function addNewBook() {
   const title = titleInput.value.trim();
@@ -78,7 +79,7 @@ function renderTable() {
   const tBody = document.getElementById("book-table-body");
   tBody.replaceChildren();
 
-  myLibrary.forEach(function (book) {
+  myLibrary.forEach(function (book, index) {
     const row = tBody.insertRow();
     const cellTitle = row.insertCell();
     cellTitle.textContent = book.title;
@@ -103,11 +104,11 @@ function renderTable() {
     deleteBtn.textContent = "Delete";
     deleteBtn.addEventListener("click", function () {
       alert(`You've deleted title: ${book.title}`);
-      myLibrary = myLibrary.filter(function (item) {
-        return item !== book;
-      });
+      myLibrary.splice(index, 1);
       renderTable();
     });
     cellDelete.appendChild(deleteBtn);
   });
 }
+
+window.addEventListener("load", init);
