@@ -1,7 +1,6 @@
 const endpoint = "https://xkcd.now.sh/?comic=latest";
 const imageElement = document.getElementById("comic");
 
-
 const fetchComic = async () => {
   try {
     const response = await fetch(endpoint);
@@ -20,4 +19,3 @@ const fetchComic = async () => {
 };
 
 fetchComic();
-
