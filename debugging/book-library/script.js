@@ -49,6 +49,12 @@ function handleBookSubmit() {
     readCheckbox.checked = false;
   }
 }
+const bookForm = document.getElementById("book-form");
+
+bookForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  handleBookSubmit();
+});
 
 function Book(title, author, pages, isRead) {
   this.title = title;
@@ -72,32 +78,26 @@ function render() {
     const pagesCell = row.insertCell(2);
     const wasReadCell = row.insertCell(3);
     const deleteCell = row.insertCell(4);
-    titleCell.innerHTML = myLibrary[i].title;
-    authorCell.innerHTML = myLibrary[i].author;
-    pagesCell.innerHTML = myLibrary[i].pages;
+    titleCell.textContent = myLibrary[i].title;
+    authorCell.textContent = myLibrary[i].author;
+    pagesCell.textContent = myLibrary[i].pages;
 
     //add and wait for action for read/unread button
-    let changeBut = document.createElement("button");
-    changeBut.id = i;
+    const changeBut = document.createElement("button");
     changeBut.className = "btn btn-success";
+    changeBut.type = "button";
     wasReadCell.appendChild(changeBut);
 
-    let readStatus = "";
-    if (myLibrary[i].check == false) {
-      readStatus = "No";
-    } else {
-      readStatus = "Yes";
-    }
-    changeBut.innerText = readStatus;
+    changeBut.textContent = myLibrary[i].isRead ? "Yes" : "No";
 
     changeBut.addEventListener("click", function () {
-      myLibrary[i].check = !myLibrary[i].check;
+      myLibrary[i].isRead = !myLibrary[i].isRead;
       render();
     });
 
     //add delete button to every row and render again
-    let delButton = document.createElement("button");
-    delButton.id = i + 5;
+    const delButton = document.createElement("button");
+    delButton.type = "button";
     deleteCell.appendChild(delButton);
     delButton.className = "btn btn-warning";
     delButton.innerHTML = "Delete";
