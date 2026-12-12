@@ -1,103 +1,114 @@
 let myLibrary = [];
 
-window.addEventListener("load", function (e) {
+const titleInput = document.getElementById("title");
+const authorInput = document.getElementById("author");
+const pagesInput = document.getElementById("pages");
+const checkInput = document.getElementById("check");
+const form = document.getElementById("book-form");
+
+const TITLE_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}\s'".,:;!?&()\-]*$/u;
+const AUTHOR_PATTERN = /^\p{L}[\p{L}\s.'-]*$/u;
+
+function init() {
   populateStorage();
-  render();
-});
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    addNewBook();
+  });
+
+  renderTable();
+}
 
 function populateStorage() {
   if (myLibrary.length == 0) {
-    let book1 = new Book("Robison Crusoe", "Daniel Defoe", "252", true);
+    let book1 = new Book("Robison Crusoe", "Daniel Defoe", 252, true);
     let book2 = new Book(
       "The Old Man and the Sea",
       "Ernest Hemingway",
-      "127",
+      127,
       true
     );
     myLibrary.push(book1);
     myLibrary.push(book2);
-    render();
   }
 }
 
-const title = document.getElementById("title");
-const author = document.getElementById("author");
-const pages = document.getElementById("pages");
-const check = document.getElementById("check");
+function addNewBook() {
+  const title = titleInput.value.trim();
+  const author = authorInput.value.trim();
+  const pagesText = pagesInput.value.trim();
 
-//check the right input from forms and if its ok -> add the new book (object in array)
-//via Book function and start render function
-function submit() {
-  if (
-    title.value == null ||
-    title.value == "" ||
-    pages.value == null ||
-    pages.value == ""
-  ) {
+  if (!title || !author || !pagesText) {
     alert("Please fill all fields!");
-    return false;
-  } else {
-    let book = new Book(title.value, title.value, pages.value, check.checked);
-    library.push(book);
-    render();
+    return;
   }
+
+  if (!TITLE_PATTERN.test(title)) {
+    alert("Title can only contain letters, numbers and common punctuation.");
+    return;
+  }
+
+  if (!AUTHOR_PATTERN.test(author) || !/\p{L}.*\p{L}/u.test(author)) {
+    alert("Author should be a name made of letters, e.g. Daniel Defoe.");
+    return;
+  }
+
+  const pages = Number(pagesText);
+
+  if (!Number.isInteger(pages) || pages < 1 || pages > 9999) {
+    alert("Pages must be a whole number between 1 and 9999");
+    return;
+  }
+
+  const read = checkInput.checked;
+
+  myLibrary.push(new Book(title, author, pages, read));
+  form.reset();
+  renderTable();
 }
 
-function Book(title, author, pages, check) {
+function Book(title, author, pages, read) {
   this.title = title;
   this.author = author;
   this.pages = pages;
-  this.check = check;
+  this.check = read;
 }
 
-function render() {
-  let table = document.getElementById("display");
-  let rowsNumber = table.rows.length;
-  //delete old table
-  for (let n = rowsNumber - 1; n > 0; n-- {
-    table.deleteRow(n);
-  }
-  //insert updated row and cells
-  let length = myLibrary.length;
-  for (let i = 0; i < length; i++) {
-    let row = table.insertRow(1);
-    let titleCell = row.insertCell(0);
-    let authorCell = row.insertCell(1);
-    let pagesCell = row.insertCell(2);
-    let wasReadCell = row.insertCell(3);
-    let deleteCell = row.insertCell(4);
-    titleCell.innerHTML = myLibrary[i].title;
-    authorCell.innerHTML = myLibrary[i].author;
-    pagesCell.innerHTML = myLibrary[i].pages;
+function renderTable() {
+  const tBody = document.getElementById("book-table-body");
+  tBody.replaceChildren();
 
-    //add and wait for action for read/unread button
-    let changeBut = document.createElement("button");
-    changeBut.id = i;
-    changeBut.className = "btn btn-success";
-    wasReadCell.appendChild(changeBut);
-    let readStatus = "";
-    if (myLibrary[i].check == false) {
-      readStatus = "Yes";
-    } else {
-      readStatus = "No";
-    }
-    changeBut.innerText = readStatus;
+  myLibrary.forEach(function (book, index) {
+    const row = tBody.insertRow();
+    const cellTitle = row.insertCell();
+    cellTitle.textContent = book.title;
+    const cellAuthor = row.insertCell();
+    cellAuthor.textContent = book.author;
+    const cellPages = row.insertCell();
+    cellPages.textContent = book.pages;
 
-    changeBut.addEventListener("click", function () {
-      myLibrary[i].check = !myLibrary[i].check;
-      render();
+    const cellCheck = row.insertCell();
+    const readBtn = document.createElement("button");
+    readBtn.className = "btn btn-success";
+    readBtn.textContent = book.check ? "Yes" : "No";
+    readBtn.addEventListener("click", function () {
+      book.check = !book.check;
+      renderTable();
     });
+    cellCheck.appendChild(readBtn);
 
-    //add delete button to every row and render again
-    let delButton = document.createElement("button");
-    delBut.id = i + 5;
-    deleteCell.appendChild(delBut);
-    delBut.className = "btn btn-warning";
-    delBut.innerHTML = "Delete";
-    delBut.addEventListener("clicks", function () {
-      alert(`You've deleted title: ${myLibrary[i].title}`);
-      myLibrary.splice(i, 1);
-      render();
+    const cellDelete = row.insertCell();
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "btn btn-warning";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", function () {
+      alert(`You've deleted title: ${book.title}`);
+      myLibrary.splice(index, 1);
+      renderTable();
     });
-  }
+    cellDelete.appendChild(deleteBtn);
+  });
 }
+
+window.addEventListener("load", init);
