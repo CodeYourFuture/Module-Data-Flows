@@ -11,7 +11,6 @@ const fetchComic = async () => {
     }
 
     const data = await response.json();
-    console.log(data);
 
     imageElement.src = data.img;
     imageElement.alt = data.alt || data.title;
