@@ -79,14 +79,13 @@ function Book(title, author, pages, check) {
 
 function render() {
   const table = document.getElementById("display");
+  const tableBody = table.querySelector("tbody");
 
-  // Remove existing rows except header
-  while (table.rows.length > 1) {
-    table.deleteRow(-1);
-  }
+  // Clear existing book rows
+  tableBody.innerHTML = "";
 
   for (let i = 0; i < myLibrary.length; i++) {
-    const row = table.insertRow();
+    const row = tableBody.insertRow();
 
     // Insert book information
     row.insertCell().innerText = myLibrary[i].title;
