@@ -1,0 +1,14 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 2rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+#error {
+  color: red;
+}
