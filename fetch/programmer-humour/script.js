@@ -11,6 +11,12 @@ async function getComic() {
 
     comicImage.src = data.img;
     comicImage.alt = data.alt;
+
+    const comicTitle = document.getElementById("comic-title");
+    const comicDescription = document.getElementById("comic-description");
+
+    comicTitle.textContent = data.title;
+    comicDescription.textContent = data.alt;
   } catch (error) {
     console.error("Something went wrong:", error);
   }
