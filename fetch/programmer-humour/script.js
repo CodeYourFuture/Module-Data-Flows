@@ -4,7 +4,7 @@ async function programHumor() {
     .then((response) => response.json())
     .then((data) => {
       const image = document.createElement("img");
-      image.scr = data.img;
+      image.src = data.img;
       const comic = document.getElementById("comic");
       comic.append(image);
     })
