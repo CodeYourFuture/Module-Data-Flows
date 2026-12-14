@@ -7,7 +7,10 @@ async function programHumor() {
       image.scr = data.img;
       const comic = document.getElementById("comic");
       comic.append(image);
+    })
+    .catch((error) => {
+      console.error("Something went wrong:", error);
     });
-
-  // display
 }
+
+programHumor();
