@@ -1,0 +1,25 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 2rem;
+  color: #f1f1f1;
+  background-color: #181824;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #25253a;
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+#status-msg {
+  color: #b9a2ff;
+}
