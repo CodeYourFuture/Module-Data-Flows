@@ -2,11 +2,12 @@ async function programHumor() {
   // fetch
   fetch("https://xkcd.now.sh/?comic=latest")
     .then((response) => response.json())
-    .then((data) => console.log(data));
-
-  // convert
-
-  // log
+    .then((data) => {
+      const image = document.createElement("img");
+      image.scr = data.img;
+      const comic = document.getElementById("comic");
+      comic.append(image);
+    });
 
   // display
 }
