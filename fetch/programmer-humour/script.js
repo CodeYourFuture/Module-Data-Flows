@@ -15,6 +15,8 @@ function programHumor() {
     })
     .catch((error) => {
       console.error("Something went wrong:", error);
+      document.getElementById("comic").textContent =
+        "Sorry, the comic couldn't be loaded. Please try again later.";
     });
 }
 
