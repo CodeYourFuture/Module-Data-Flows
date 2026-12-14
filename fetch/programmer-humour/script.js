@@ -3,26 +3,41 @@ const imgEL = document.getElementById("img-element");
 
 async function setup() {
   statusMsg.innerText = "Loading image...";
+
   const url = "https://xkcd.now.sh/?comic=latest";
 
   const fetchImg = async () => {
-    return fetch(url).then(function (response) {
-      if (!response.ok) {
-        throw new Error("Failed get image data");
-      }
-      return response.json();
-    });
-  };
-}
+    let response;
 
-fetchImg()
-  .then((image) => {
-    statusMsg.innerText = null;
-    render(image);
-  })
-  .catch(function () {
-    statusMsg.innerText = "image is not loading please refresh the page";
-  });
+    try {
+      response = await fetch(url);
+    } catch (error) {
+      throw new Error(`Network/request failed: ${error.message}`);
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        `Server error: HTTP ${response.status} ${response.statusText}`
+      );
+    }
+
+    try {
+      return await response.json();
+    } catch (error) {
+      throw new Error(`Failed to read or parse JSON: ${error.message}`);
+    }
+  };
+
+  fetchImg()
+    .then((image) => {
+      statusMsg.innerText = "";
+      render(image);
+    })
+    .catch((error) => {
+      statusMsg.innerText = error.message;
+      console.error(error);
+    });
+}
 
 function render(image) {
   imgEL.src = image.img;
