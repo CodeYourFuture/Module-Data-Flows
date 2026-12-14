@@ -34,7 +34,8 @@ function addBook() {
     author.value == null ||
     author.value == "" ||
     pages.value == null ||
-    pages.value == ""
+    pages.value == "" ||
+    Number(pages.value) <= 0
   ) {
     alert("Please fill all fields!");
     return false;
