@@ -3,6 +3,10 @@ const url = "https://xkcd.now.sh/?comic=latest";
 async function getComic() {
   try {
     const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch comic");
+    }
     const data = await response.json();
 
     console.log(data);
