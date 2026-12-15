@@ -111,8 +111,8 @@ function render() {
   }
 }
 
-// const bookForm = document.getElementById("book-form");
-// bookForm.addEventListener("submit", function (e) {
-//   e.preventDefault();
-//   submit();
-// });
+const bookForm = document.getElementById("book-form");
+bookForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  submit();
+});
